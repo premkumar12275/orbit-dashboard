@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-stone-100 text-stone-800 antialiased;
+}
+
+/* Lighter icon stroke app-wide (Lucide defaults to 2, which reads heavy at
+   small sizes). Overrides the SVG attribute; icons that need emphasis set an
+   inline style, which wins over this rule. */
+.lucide {
+  stroke-width: 1.75;
+}

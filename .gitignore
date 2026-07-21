@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+.DS_Store
+
+# Supabase CLI local state
+supabase/.temp
+supabase/.branches
+
+# Vercel
+.vercel
+
+# Local editor/agent config (machine-specific)
+.claude

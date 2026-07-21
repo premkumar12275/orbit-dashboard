@@ -1,0 +1,96 @@
+# Personal Dashboard — Claude Code Context
+
+## Project
+Personal "second brain" dashboard inspired by mymind.com — save links, photos,
+notes; later a to-do section, calendar, reminders, and AI/ML features.
+Stack: Vite + React 18 + TypeScript (strict), Supabase (PostgreSQL + Auth +
+Storage), Tailwind CSS v4.
+
+## Phases
+- Phase 1 (current): paste & save any link (optional name/description/tags),
+  user accounts via Supabase Auth
+- Phase 2: photo uploads (Supabase Storage), notes
+- Later: to-do, calendar, reminders, AI (auto-tagging, semantic search via
+  pgvector, insights) through Supabase Edge Functions → Anthropic API
+
+## Architecture Decisions
+- All Supabase interaction goes through `src/services/storageService.ts` only;
+  the client itself is created in `src/services/supabaseClient.ts`
+- Auth state managed via `src/hooks/useAuth.ts`; item state via
+  `src/hooks/useItems.ts`
+- All URL parsing/classification (YouTube detection, favicons, domain
+  extraction, tag parsing) lives in `src/utils/links.ts` — components never
+  parse URLs themselves
+- Shared domain types (`Item`, `NewItem`, `ItemKind`, `TodoList`, `Todo`,
+  `Reminder`) live in `src/types.ts`
+- To-dos: `todo_lists` + `todos` tables (items cascade-delete with their
+  list), `useTodos` hook, `TodoPanel` component. Reminders: `reminders`
+  table (`due_at timestamptz`, overdue = `!done && due_at <= now`),
+  `useReminders` hook, `RemindersPanel`. Both render in the right-hand
+  aside on desktop (above the grid on mobile)
+- Five tabs via header nav: Home ('#/', daily digest — greeting, overdue +
+  upcoming reminders with check-off, today's/next events, open to-dos,
+  latest saves, headlines, indices strip; composes the same hooks as the
+  other tabs), Planner ('#/planner', the three panels in a grid), Finance
+  ('#/finance'), Links ('#/links', SaveBar + grouped grid), News
+  ('#/news'). Page components: `HomePage`, `PlannerPage`, `LinksPage`,
+  `NewsPage` in `src/components/`, `FinancePage` in
+  `src/components/finance/`. The indices strip + `INDICES` list live in
+  `src/components/finance/IndicesStrip.tsx` (shared by Finance and Home)
+- News: RSS via the `fetch-news` Edge Function (categories in `TOPICS`
+  there; UI chips in `CATEGORIES` in NewsPage). Google News is preferred
+  but 503-blocks cloud IPs, so the function fetches Google (3 s timeout)
+  and BBC in parallel and serves whichever succeeded, with a 5-min
+  in-memory cache per warm instance. `useNews(category)` adds
+  stale-while-revalidate caching in localStorage (`news-cache-<category>`,
+  5-min freshness): cached articles paint instantly, refresh happens in the
+  background. Articles are never stored in the DB. `relativeTime` is
+  exported from NewsPage and reused by the Home digest
+- Events: `events` table (`starts_at`/`ends_at timestamptz`, check
+  `ends_at > starts_at`; duration is derived, never stored), `useEvents`
+  hook, `EventsPanel` (day-grouped: Today/Tomorrow/date, "now" badge while
+  ongoing). Type is `CalendarEvent` to avoid clashing with DOM `Event`
+- The shared multi-word search predicate is `matchesWords` in
+  `src/utils/search.ts` — global search must cover links, to-dos,
+  reminders, and events alike
+- Pages: hash-based navigation via `usePage` in `src/hooks/usePage.ts` —
+  no router dependency; add new pages to its `Page` type + `HASH_TO_PAGE`
+  map and to the `NAV` array in `Header.tsx`
+- Finance: `watchlist_stocks` table (unique user_id+symbol; duplicate adds
+  are silently OK'd via error code 23505), `useWatchlist` + `useQuotes`
+  hooks (quotes poll every 60 s), `FinancePage` under
+  `src/components/finance/`. Live prices/search go through the
+  `fetch-quotes` Edge Function (Yahoo Finance server-side; no key). Quotes
+  are never stored in the DB. The world-indices glance strip (`INDICES` in
+  FinancePage — Yahoo symbols like `^DJI`, `OSEBX.OL`) shares the same
+  quotes request as the watchlist
+- Grid sections (YouTube / per-domain / Other) are computed by `groupItems`
+  in `src/utils/groups.ts`; search-match highlighting uses
+  `src/components/Highlight.tsx`
+- External link metadata auto-fill lives in `src/services/metadataService.ts`:
+  YouTube via oEmbed (client-side, no key), all other sites via the
+  `fetch-metadata` Edge Function in `supabase/functions/fetch-metadata/`
+  (browser CORS blocks reading arbitrary pages client-side). Always
+  best-effort: user-typed values win, and failures never block saving
+- Items have a `kind` field: 'link' | 'youtube' ('image' and 'note' reserved
+  for later phases)
+- Environment variables loaded from `.env` — never hardcode keys
+
+## Database Schema
+See `supabase/schema.sql`. Single `items` table with row-level security so
+each user only sees their own items.
+
+## Coding Conventions
+- TypeScript everywhere (`.ts`/`.tsx`, strict mode); no plain `.js`/`.jsx`
+- `npm run build` runs `tsc` first — code must type-check to build
+- Functional components only, no class components
+- Custom hooks for all data fetching
+- storageService functions are all async and return { data, error }
+- Tailwind for all styling — no inline styles, no CSS modules
+- lucide-react for all icons. Global stroke-width is 1.75 via the `.lucide`
+  rule in `index.css` (lighter than Lucide's default 2); icons needing
+  emphasis (e.g. the active nav tab) override with an inline
+  `style={{ strokeWidth }}`, which beats the CSS rule
+
+## Deployment Target
+Vercel. Environment variables set in Vercel dashboard.
