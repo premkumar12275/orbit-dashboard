@@ -121,16 +121,17 @@ export default function ItemCard({
               <img src={favicon} alt="" className="w-5 h-5 mt-0.5 rounded" />
             )}
             {/* min-w-0 lets this flex child shrink below the min-content
-                width of a long unbroken URL, which would otherwise widen
-                the whole page on narrow screens. */}
-            <span className="min-w-0 font-medium leading-snug break-words">
+                width of a long unbroken URL; line-clamp caps it at two
+                lines with an ellipsis so untitled links (which render their
+                raw URL) can never stretch the card. */}
+            <span className="min-w-0 font-medium leading-snug break-words line-clamp-2">
               <Highlight text={item.title || item.domain || item.url} words={searchWords} />
             </span>
             <ExternalLink className="w-3.5 h-3.5 mt-1 shrink-0 text-stone-300 group-hover:text-indigo-400" />
           </a>
 
           {item.description && (
-            <p className="text-sm text-stone-500 leading-snug break-words">
+            <p className="text-sm text-stone-500 leading-snug break-words line-clamp-3">
               <Highlight text={item.description} words={searchWords} />
             </p>
           )}
@@ -141,7 +142,7 @@ export default function ItemCard({
                 <button
                   key={tag}
                   onClick={() => onTagClick(tag)}
-                  className="text-xs bg-indigo-50 text-indigo-700 rounded-full px-2 py-0.5 hover:bg-indigo-100"
+                  className="max-w-full truncate text-xs bg-indigo-50 text-indigo-700 rounded-full px-2 py-0.5 hover:bg-indigo-100"
                 >
                   #<Highlight text={tag} words={searchWords} />
                 </button>

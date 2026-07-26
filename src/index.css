@@ -10,3 +10,12 @@ body {
 .lucide {
   stroke-width: 1.75;
 }
+
+/* Safety net for user-supplied content: a long unbroken string (a pasted
+   URL) must never widen the layout and force the page to scroll sideways.
+   Unlike `break-word`, `anywhere` also shrinks the element's min-content
+   size, so flex/grid children can size down to the screen. :where() keeps
+   specificity at 0 so any Tailwind utility still wins. */
+:where(p, span, a, h1, h2, h3, li) {
+  overflow-wrap: anywhere;
+}
