@@ -87,6 +87,14 @@ each user only sees their own items.
 - Custom hooks for all data fetching
 - storageService functions are all async and return { data, error }
 - Tailwind for all styling — no inline styles, no CSS modules
+- User-supplied text (link titles/URLs, to-do and reminder text, headlines)
+  must never widen the layout: give the flex child holding it `min-w-0`
+  and the text `break-words`, and clamp where a fixed height matters
+  (`line-clamp-2` on card titles, `line-clamp-3` on descriptions,
+  `truncate` on tags/domains). A zero-specificity `:where()` rule in
+  `index.css` sets `overflow-wrap: anywhere` as a backstop. Verify changes
+  at 320px: `document.documentElement.scrollWidth` must equal
+  `clientWidth`
 - lucide-react for all icons. Global stroke-width is 1.75 via the `.lucide`
   rule in `index.css` (lighter than Lucide's default 2); icons needing
   emphasis (e.g. the active nav tab) override with an inline
