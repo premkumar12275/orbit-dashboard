@@ -177,7 +177,7 @@ function ReminderGroup({
             </button>
             <div className="flex-1 min-w-0">
               <p
-                className={`text-sm leading-snug ${
+                className={`text-sm leading-snug break-words ${
                   reminder.done ? 'line-through text-stone-400' : 'text-stone-700'
                 }`}
               >

@@ -120,14 +120,17 @@ export default function ItemCard({
             {favicon && !thumbnail && (
               <img src={favicon} alt="" className="w-5 h-5 mt-0.5 rounded" />
             )}
-            <span className="font-medium leading-snug break-words">
+            {/* min-w-0 lets this flex child shrink below the min-content
+                width of a long unbroken URL, which would otherwise widen
+                the whole page on narrow screens. */}
+            <span className="min-w-0 font-medium leading-snug break-words">
               <Highlight text={item.title || item.domain || item.url} words={searchWords} />
             </span>
             <ExternalLink className="w-3.5 h-3.5 mt-1 shrink-0 text-stone-300 group-hover:text-indigo-400" />
           </a>
 
           {item.description && (
-            <p className="text-sm text-stone-500 leading-snug">
+            <p className="text-sm text-stone-500 leading-snug break-words">
               <Highlight text={item.description} words={searchWords} />
             </p>
           )}
@@ -147,7 +150,7 @@ export default function ItemCard({
           )}
 
           <div className="mt-auto pt-2 flex items-center justify-between text-xs text-stone-400">
-            <span>
+            <span className="min-w-0 truncate">
               <Highlight text={item.domain ?? ''} words={searchWords} /> ·{' '}
               {new Date(item.created_at).toLocaleDateString('nb-NO')}
             </span>

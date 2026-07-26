@@ -164,7 +164,7 @@ function ListBlock({
               )}
             </button>
             <span
-              className={`flex-1 text-sm leading-snug ${
+              className={`min-w-0 flex-1 text-sm leading-snug break-words ${
                 todo.done ? 'line-through text-stone-400' : 'text-stone-700'
               }`}
             >

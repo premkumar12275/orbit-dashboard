@@ -217,7 +217,7 @@ function EventRow({ event, now, searchWords, onRemove, showDate = false }: Event
   return (
     <li className="group/event flex items-start gap-2">
       <div className="flex-1 min-w-0">
-        <p className="text-sm leading-snug text-stone-700">
+        <p className="text-sm leading-snug text-stone-700 break-words">
           <Highlight text={event.title} words={searchWords} />
           {ongoing && (
             <span className="ml-1.5 text-xs font-medium bg-emerald-100 text-emerald-700 rounded-full px-1.5 py-0.5">

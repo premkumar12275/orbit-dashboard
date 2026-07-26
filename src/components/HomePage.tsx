@@ -156,7 +156,7 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                       <Circle className="w-4 h-4" />
                     </button>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm leading-snug text-stone-700">
+                      <p className="text-sm leading-snug text-stone-700 break-words">
                         <Highlight text={reminder.text} words={searchWords} />
                       </p>
                       <p className={`text-xs ${isOverdue ? 'text-red-500' : 'text-stone-400'}`}>
@@ -186,7 +186,7 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                   new Date(event.starts_at) <= now && new Date(event.ends_at) >= now
                 return (
                   <li key={event.id}>
-                    <p className="text-sm leading-snug text-stone-700">
+                    <p className="text-sm leading-snug text-stone-700 break-words">
                       <Highlight text={event.title} words={searchWords} />
                       {ongoing && (
                         <span className="ml-1.5 text-xs font-medium bg-emerald-100 text-emerald-700 rounded-full px-1.5 py-0.5">
@@ -229,7 +229,7 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                   >
                     <Circle className="w-4 h-4" />
                   </button>
-                  <p className="flex-1 min-w-0 text-sm leading-snug text-stone-700">
+                  <p className="flex-1 min-w-0 text-sm leading-snug text-stone-700 break-words">
                     <Highlight text={todo.text} words={searchWords} />
                     <span className="ml-1.5 text-xs text-stone-400">
                       {listNameById.get(todo.list_id)}
@@ -290,7 +290,7 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                     rel="noopener noreferrer"
                     className="group"
                   >
-                    <p className="text-sm leading-snug text-stone-700 group-hover:text-indigo-600">
+                    <p className="text-sm leading-snug text-stone-700 group-hover:text-indigo-600 break-words">
                       <Highlight text={article.title} words={searchWords} />
                     </p>
                     <p className="text-xs text-stone-400">

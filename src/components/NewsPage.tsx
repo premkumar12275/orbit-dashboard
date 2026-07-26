@@ -83,7 +83,7 @@ export default function NewsPage({ searchWords }: NewsPageProps) {
                   className="group flex items-start gap-3 px-4 py-3 hover:bg-stone-50"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium leading-snug text-stone-800 group-hover:text-indigo-700">
+                    <p className="text-sm font-medium leading-snug text-stone-800 group-hover:text-indigo-700 break-words">
                       <Highlight text={article.title} words={searchWords} />
                     </p>
                     <p className="text-xs text-stone-400 mt-0.5">
