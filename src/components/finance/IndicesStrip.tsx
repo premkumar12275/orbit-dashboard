@@ -23,7 +23,9 @@ const indexValueFormat = new Intl.NumberFormat('nb-NO', {
 
 export default function IndicesStrip({ quotes }: { quotes: Record<string, StockQuote> }) {
   return (
-    <div className="flex gap-3 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+    // overscroll-x-contain stops the swipe chaining to the page; no negative
+    // margin bleed — on iOS Safari that makes the whole page pannable.
+    <div className="flex gap-3 overflow-x-auto overscroll-x-contain pb-1">
       {INDICES.map(({ symbol, label }) => {
         const quote = quotes[symbol]
         const changePct =
