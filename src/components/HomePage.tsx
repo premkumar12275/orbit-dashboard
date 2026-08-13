@@ -138,6 +138,16 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
         </p>
       </div>
 
+      <section className="space-y-2">
+        <div className="flex items-center justify-between">
+          <h2 className="flex items-center gap-2 font-semibold">
+            <LineChart className="w-4 h-4 text-indigo-600" /> Markets
+          </h2>
+          <OpenButton page="finance" onNavigate={onNavigate} />
+        </div>
+        <IndicesStrip quotes={quotes} />
+      </section>
+
       <div className="grid gap-4 md:grid-cols-2">
         <DigestCard icon={AlarmClock} title="Reminders" page="planner" onNavigate={onNavigate}>
           {overdue.length === 0 && upcomingReminders.length === 0 ? (
@@ -304,16 +314,6 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
           )}
         </DigestCard>
       </div>
-
-      <section className="space-y-2">
-        <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 font-semibold">
-            <LineChart className="w-4 h-4 text-indigo-600" /> Markets
-          </h2>
-          <OpenButton page="finance" onNavigate={onNavigate} />
-        </div>
-        <IndicesStrip quotes={quotes} />
-      </section>
     </main>
   )
 }
