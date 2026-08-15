@@ -123,14 +123,14 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
         <h1 className="text-2xl font-bold tracking-tight">
           {greeting(now)}, {name}
         </h1>
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-muted">
           {now.toLocaleDateString('nb-NO', {
             weekday: 'long',
             day: 'numeric',
             month: 'long',
           })}
           {overdue.length > 0 && (
-            <span className="text-red-600 font-medium">
+            <span className="text-neg font-medium">
               {' '}
               · {overdue.length} overdue reminder{overdue.length > 1 ? 's' : ''}
             </span>
@@ -141,7 +141,7 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
       <section className="space-y-2">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 font-semibold">
-            <LineChart className="w-4 h-4 text-indigo-600" /> Markets
+            <LineChart className="w-4 h-4 text-accent" /> Markets
           </h2>
           <OpenButton page="finance" onNavigate={onNavigate} />
         </div>
@@ -161,15 +161,15 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                     <button
                       onClick={() => toggleReminder(reminder.id, true)}
                       title="Mark as done"
-                      className="mt-0.5 shrink-0 text-stone-300 hover:text-indigo-600"
+                      className="mt-0.5 shrink-0 text-faint hover:text-accent"
                     >
                       <Circle className="w-4 h-4" />
                     </button>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm leading-snug text-stone-700 break-words">
+                      <p className="text-sm leading-snug text-ink-soft break-words">
                         <Highlight text={reminder.text} words={searchWords} />
                       </p>
-                      <p className={`text-xs ${isOverdue ? 'text-red-500' : 'text-stone-400'}`}>
+                      <p className={`text-xs ${isOverdue ? 'text-neg' : 'text-subtle'}`}>
                         {isOverdue && 'Overdue · '}
                         {formatDue(reminder.due_at)}
                       </p>
@@ -196,15 +196,15 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                   new Date(event.starts_at) <= now && new Date(event.ends_at) >= now
                 return (
                   <li key={event.id}>
-                    <p className="text-sm leading-snug text-stone-700 break-words">
+                    <p className="text-sm leading-snug text-ink-soft break-words">
                       <Highlight text={event.title} words={searchWords} />
                       {ongoing && (
-                        <span className="ml-1.5 text-xs font-medium bg-emerald-100 text-emerald-700 rounded-full px-1.5 py-0.5">
+                        <span className="ml-1.5 text-xs font-medium bg-pos-soft text-pos rounded-full px-1.5 py-0.5">
                           now
                         </span>
                       )}
                     </p>
-                    <p className="text-xs text-stone-400">
+                    <p className="text-xs text-subtle">
                       {!isSameDay(new Date(event.starts_at), now) &&
                         `${new Date(event.starts_at).toLocaleDateString('nb-NO', {
                           weekday: 'short',
@@ -235,13 +235,13 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                   <button
                     onClick={() => toggleTodo(todo.id, true)}
                     title="Mark as done"
-                    className="mt-0.5 shrink-0 text-stone-300 hover:text-indigo-600"
+                    className="mt-0.5 shrink-0 text-faint hover:text-accent"
                   >
                     <Circle className="w-4 h-4" />
                   </button>
-                  <p className="flex-1 min-w-0 text-sm leading-snug text-stone-700 break-words">
+                  <p className="flex-1 min-w-0 text-sm leading-snug text-ink-soft break-words">
                     <Highlight text={todo.text} words={searchWords} />
-                    <span className="ml-1.5 text-xs text-stone-400">
+                    <span className="ml-1.5 text-xs text-subtle">
                       {listNameById.get(todo.list_id)}
                     </span>
                   </p>
@@ -272,13 +272,13 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                       {icon && (
                         <img src={icon} alt="" className="w-4 h-4 rounded object-cover shrink-0" />
                       )}
-                      <span className="flex-1 min-w-0 truncate text-sm text-stone-700 group-hover:text-indigo-600">
+                      <span className="flex-1 min-w-0 truncate text-sm text-ink-soft group-hover:text-accent">
                         <Highlight
                           text={item.title || item.domain || item.url}
                           words={searchWords}
                         />
                       </span>
-                      <span className="text-xs text-stone-400 shrink-0">{item.domain}</span>
+                      <span className="text-xs text-subtle shrink-0">{item.domain}</span>
                     </a>
                   </li>
                 )
@@ -300,10 +300,10 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                     rel="noopener noreferrer"
                     className="group"
                   >
-                    <p className="text-sm leading-snug text-stone-700 group-hover:text-indigo-600 break-words">
+                    <p className="text-sm leading-snug text-ink-soft group-hover:text-accent break-words">
                       <Highlight text={article.title} words={searchWords} />
                     </p>
-                    <p className="text-xs text-stone-400">
+                    <p className="text-xs text-subtle">
                       {article.source}
                       {article.publishedAt && ` · ${relativeTime(article.publishedAt, now)}`}
                     </p>
@@ -332,10 +332,10 @@ function DigestCard({
   children: React.ReactNode
 }) {
   return (
-    <section className="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 flex flex-col gap-3">
+    <section className="bg-surface rounded-2xl shadow-sm border border-line p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <h2 className="flex items-center gap-2 font-semibold">
-          <Icon className="w-4 h-4 text-indigo-600" /> {title}
+          <Icon className="w-4 h-4 text-accent" /> {title}
         </h2>
         <OpenButton page={page} onNavigate={onNavigate} />
       </div>
@@ -348,7 +348,7 @@ function OpenButton({ page, onNavigate }: { page: Page; onNavigate: (page: Page)
   return (
     <button
       onClick={() => onNavigate(page)}
-      className="flex items-center gap-1 text-sm text-indigo-600 hover:underline font-medium"
+      className="flex items-center gap-1 text-sm text-accent hover:underline font-medium"
     >
       Open <ArrowRight className="w-3.5 h-3.5" />
     </button>
@@ -357,8 +357,8 @@ function OpenButton({ page, onNavigate }: { page: Page; onNavigate: (page: Page)
 
 function EmptyNote({ text }: { text: string }) {
   return (
-    <p className="flex items-center gap-2 text-sm text-stone-400">
-      <CheckCircle2 className="w-4 h-4 text-emerald-400" /> {text}
+    <p className="flex items-center gap-2 text-sm text-subtle">
+      <CheckCircle2 className="w-4 h-4 text-pos" /> {text}
     </p>
   )
 }

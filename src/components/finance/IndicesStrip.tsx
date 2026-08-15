@@ -35,21 +35,21 @@ export default function IndicesStrip({ quotes }: { quotes: Record<string, StockQ
         return (
           <div
             key={symbol}
-            className="shrink-0 min-w-32 bg-white rounded-xl border border-stone-200 shadow-sm px-3 py-2"
+            className="shrink-0 min-w-32 bg-surface rounded-xl border border-line shadow-sm px-3 py-2"
           >
-            <p className="text-xs text-stone-500 whitespace-nowrap">{label}</p>
+            <p className="text-xs text-muted whitespace-nowrap">{label}</p>
             <p className="text-sm font-semibold tabular-nums">
               {quote ? indexValueFormat.format(quote.price) : '—'}
             </p>
             <p
               className={`text-xs font-medium tabular-nums ${
                 changePct === null
-                  ? 'text-stone-300'
+                  ? 'text-faint'
                   : changePct > 0
-                    ? 'text-emerald-600'
+                    ? 'text-pos'
                     : changePct < 0
-                      ? 'text-red-600'
-                      : 'text-stone-400'
+                      ? 'text-neg'
+                      : 'text-subtle'
               }`}
             >
               {changePct === null

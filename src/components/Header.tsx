@@ -6,11 +6,14 @@ import {
   LineChart,
   Link2,
   LogOut,
+  Moon,
   Newspaper,
   Search,
+  Sun,
 } from 'lucide-react'
 import { signOut } from '../services/storageService'
 import type { Page } from '../hooks/usePage'
+import type { Theme } from '../hooks/useTheme'
 
 interface HeaderProps {
   user: User
@@ -18,6 +21,8 @@ interface HeaderProps {
   onSearchChange: (value: string) => void
   page: Page
   onNavigate: (page: Page) => void
+  theme: Theme
+  onToggleTheme: () => void
 }
 
 const NAV: { page: Page; label: string; icon: typeof Home }[] = [
@@ -56,9 +61,9 @@ function NavButtons({
             className={`${base} font-medium transition-colors ${
               active
                 ? variant === 'inline'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-indigo-600'
-                : 'text-stone-500 hover:text-stone-700 hover:bg-stone-200'
+                  ? 'bg-accent text-on-accent'
+                  : 'text-accent'
+                : 'text-muted hover:text-ink-soft hover:bg-raised'
             }`}
           >
             {/* Inline style beats the global .lucide rule — active tabs get a
@@ -72,13 +77,21 @@ function NavButtons({
   )
 }
 
-export default function Header({ user, search, onSearchChange, page, onNavigate }: HeaderProps) {
+export default function Header({
+  user,
+  search,
+  onSearchChange,
+  page,
+  onNavigate,
+  theme,
+  onToggleTheme,
+}: HeaderProps) {
   return (
-    <header className="sticky top-0 z-10 bg-stone-100/90 backdrop-blur border-b border-stone-200">
+    <header className="sticky top-0 z-10 bg-canvas/90 backdrop-blur border-b border-line">
       <div className="max-w-6xl mx-auto px-4 py-2.5 space-y-2">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 shrink-0">
-            <BrainCircuit className="w-6 h-6 text-indigo-600" />
+            <BrainCircuit className="w-6 h-6 text-accent" />
             <span className="font-bold tracking-tight hidden sm:inline">Orbit</span>
           </div>
 
@@ -87,22 +100,29 @@ export default function Header({ user, search, onSearchChange, page, onNavigate 
             <NavButtons page={page} onNavigate={onNavigate} variant="inline" />
           </nav>
 
-          <div className="relative flex-1 md:max-w-md">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+          <div className="relative min-w-0 flex-1 md:max-w-md">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-subtle" />
             <input
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search your mind…"
-              className="w-full rounded-full bg-white border border-stone-200 pl-9 pr-4 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-full bg-surface border border-line pl-9 pr-4 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
           <div className="ml-auto flex items-center gap-3 shrink-0">
-            <span className="text-sm text-stone-500 hidden xl:inline">{user.email}</span>
+            <span className="text-sm text-muted hidden xl:inline">{user.email}</span>
+            <button
+              onClick={onToggleTheme}
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="p-2 rounded-full hover:bg-raised text-muted"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
             <button
               onClick={() => signOut()}
               title="Sign out"
-              className="p-2 rounded-full hover:bg-stone-200 text-stone-500"
+              className="p-2 rounded-full hover:bg-raised text-muted"
             >
               <LogOut className="w-4 h-4" />
             </button>

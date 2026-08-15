@@ -40,10 +40,10 @@ export default function LinksPage({ user, searchWords }: LinksPageProps) {
     <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
       <SaveBar onSave={saveItem} />
       <TagFilter tags={allTags} activeTag={activeTag} onSelect={setActiveTag} />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-neg">{error}</p>}
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 className="w-6 h-6 animate-spin text-stone-400" />
+          <Loader2 className="w-6 h-6 animate-spin text-subtle" />
         </div>
       ) : (
         <ItemGrid

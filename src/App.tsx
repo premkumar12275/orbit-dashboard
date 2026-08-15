@@ -3,6 +3,7 @@ import type { User } from '@supabase/supabase-js'
 import { Loader2 } from 'lucide-react'
 import { useAuth } from './hooks/useAuth'
 import { usePage } from './hooks/usePage'
+import { useTheme } from './hooks/useTheme'
 import { isSupabaseConfigured } from './services/supabaseClient'
 import AuthPage from './components/auth/AuthPage'
 import Header from './components/Header'
@@ -15,6 +16,7 @@ import NewsPage from './components/NewsPage'
 // The logged-in shell: header (nav + global search) and the active page.
 function Dashboard({ user }: { user: User }) {
   const [page, navigate] = usePage()
+  const [theme, toggleTheme] = useTheme()
   const [search, setSearch] = useState('')
 
   const searchWords = useMemo(
@@ -30,6 +32,8 @@ function Dashboard({ user }: { user: User }) {
         onSearchChange={setSearch}
         page={page}
         onNavigate={navigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
       {page === 'home' && (
         <HomePage user={user} searchWords={searchWords} onNavigate={navigate} />
@@ -48,13 +52,13 @@ export default function App() {
   if (!isSupabaseConfigured) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-md bg-white rounded-2xl shadow-sm border border-stone-200 p-6 text-sm leading-relaxed">
+        <div className="max-w-md bg-surface rounded-2xl shadow-sm border border-line p-6 text-sm leading-relaxed">
           <h1 className="font-semibold text-base mb-2">Supabase not configured</h1>
           <p>
-            Copy <code className="bg-stone-100 px-1 rounded">.env.example</code> to{' '}
-            <code className="bg-stone-100 px-1 rounded">.env</code> and fill in{' '}
-            <code className="bg-stone-100 px-1 rounded">VITE_SUPABASE_URL</code> and{' '}
-            <code className="bg-stone-100 px-1 rounded">VITE_SUPABASE_PUBLISHABLE_KEY</code> from
+            Copy <code className="bg-canvas px-1 rounded">.env.example</code> to{' '}
+            <code className="bg-canvas px-1 rounded">.env</code> and fill in{' '}
+            <code className="bg-canvas px-1 rounded">VITE_SUPABASE_URL</code> and{' '}
+            <code className="bg-canvas px-1 rounded">VITE_SUPABASE_PUBLISHABLE_KEY</code> from
             your Supabase project settings, then restart the dev server.
           </p>
         </div>
@@ -65,7 +69,7 @@ export default function App() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-stone-400" />
+        <Loader2 className="w-6 h-6 animate-spin text-subtle" />
       </div>
     )
   }

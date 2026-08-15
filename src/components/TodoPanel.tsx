@@ -39,9 +39,9 @@ export default function TodoPanel({ user, searchWords }: TodoPanelProps) {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 space-y-4">
+    <div className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-4">
       <h2 className="flex items-center gap-2 font-semibold">
-        <ListTodo className="w-4 h-4 text-indigo-600" /> To-do lists
+        <ListTodo className="w-4 h-4 text-accent" /> To-do lists
       </h2>
 
       <form onSubmit={handleAddList} className="flex gap-2">
@@ -49,22 +49,22 @@ export default function TodoPanel({ user, searchWords }: TodoPanelProps) {
           value={newListName}
           onChange={(e) => setNewListName(e.target.value)}
           placeholder="New list name…"
-          className="flex-1 min-w-0 rounded-lg border border-stone-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="flex-1 min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={!newListName.trim()}
           title="Create list"
-          className="rounded-lg bg-indigo-600 text-white px-3 hover:bg-indigo-700 disabled:opacity-40"
+          className="rounded-lg bg-accent text-on-accent px-3 hover:bg-accent-strong disabled:opacity-40"
         >
           <Plus className="w-4 h-4" />
         </button>
       </form>
 
       {loading ? (
-        <p className="text-sm text-stone-400">Loading…</p>
+        <p className="text-sm text-subtle">Loading…</p>
       ) : visibleLists.length === 0 ? (
-        <p className="text-sm text-stone-400">
+        <p className="text-sm text-subtle">
           {searching ? 'No matching to-dos.' : 'Create a list to start adding to-dos.'}
         </p>
       ) : (
@@ -82,7 +82,7 @@ export default function TodoPanel({ user, searchWords }: TodoPanelProps) {
         ))
       )}
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-neg">{error}</p>}
     </div>
   )
 }
@@ -120,21 +120,21 @@ function ListBlock({
   }
 
   return (
-    <div className="border-t border-stone-100 pt-3">
+    <div className="border-t border-line-soft pt-3">
       <div className="flex items-center justify-between mb-1">
-        <h3 className="text-sm font-semibold text-stone-700">
+        <h3 className="text-sm font-semibold text-ink-soft">
           <Highlight text={list.name} words={searchWords} />{' '}
-          <span className="text-xs font-normal text-stone-400">{openTodos.length}</span>
+          <span className="text-xs font-normal text-subtle">{openTodos.length}</span>
         </h3>
         {confirming ? (
           <span className="flex items-center gap-2 text-xs">
             <button
               onClick={() => onRemoveList(list.id)}
-              className="text-red-600 font-medium hover:underline"
+              className="text-neg font-medium hover:underline"
             >
               Delete list
             </button>
-            <button onClick={() => setConfirming(false)} className="text-stone-500 hover:underline">
+            <button onClick={() => setConfirming(false)} className="text-muted hover:underline">
               Cancel
             </button>
           </span>
@@ -142,7 +142,7 @@ function ListBlock({
           <button
             onClick={() => setConfirming(true)}
             title="Delete list"
-            className="p-1 rounded text-stone-300 hover:bg-red-50 hover:text-red-600"
+            className="p-1 rounded text-faint hover:bg-neg-soft hover:text-neg"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -155,17 +155,17 @@ function ListBlock({
             <button
               onClick={() => onToggle(todo.id, !todo.done)}
               title={todo.done ? 'Mark as not done' : 'Mark as done'}
-              className="mt-0.5 shrink-0 text-stone-300 hover:text-indigo-600"
+              className="mt-0.5 shrink-0 text-faint hover:text-accent"
             >
               {todo.done ? (
-                <CheckCircle2 className="w-4 h-4 text-indigo-500" />
+                <CheckCircle2 className="w-4 h-4 text-accent" />
               ) : (
                 <Circle className="w-4 h-4" />
               )}
             </button>
             <span
               className={`min-w-0 flex-1 text-sm leading-snug break-words ${
-                todo.done ? 'line-through text-stone-400' : 'text-stone-700'
+                todo.done ? 'line-through text-subtle' : 'text-ink-soft'
               }`}
             >
               <Highlight text={todo.text} words={searchWords} />
@@ -173,7 +173,7 @@ function ListBlock({
             <button
               onClick={() => onRemoveTodo(todo.id)}
               title="Delete item"
-              className="opacity-0 group-hover/todo:opacity-100 shrink-0 p-0.5 rounded text-stone-300 hover:text-red-600"
+              className="opacity-0 group-hover/todo:opacity-100 shrink-0 p-0.5 rounded text-faint hover:text-neg"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -186,13 +186,13 @@ function ListBlock({
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Add an item…"
-          className="flex-1 min-w-0 rounded-lg border border-stone-200 px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="flex-1 min-w-0 rounded-lg border border-line px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={!text.trim()}
           title="Add item"
-          className="rounded-lg text-indigo-600 hover:bg-indigo-50 px-2 disabled:opacity-40"
+          className="rounded-lg text-accent hover:bg-accent-soft px-2 disabled:opacity-40"
         >
           <Plus className="w-4 h-4" />
         </button>

@@ -1,7 +1,121 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Theme tokens.
+
+   Raw values live on :root / [data-theme='dark'] as plain custom properties;
+   `@theme inline` then maps them to Tailwind color utilities *by reference*
+   (`var(--canvas)`, not the resolved value), which is what makes flipping
+   `data-theme` on <html> re-theme the whole app at runtime.
+
+   Components must only ever use the semantic names (bg-surface, text-muted,
+   border-line…) — never bg-white or text-stone-400. A new theme is then a
+   single block in this file.
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces, lightest-to-darkest by elevation. */
+  --canvas: #ede9e3;      /* page background — warm sand */
+  --surface: #fffdfb;     /* cards, panels, inputs */
+  --raised: #e4ded6;      /* hover fills on top of surface */
+
+  /* Hairlines. */
+  --line: #e0d9cf;
+  --line-soft: #ede8e1;
+  --line-strong: #cfc6b9;
+
+  /* Text, strongest-to-weakest. */
+  --ink: #2b2724;
+  --ink-soft: #453f39;
+  --muted: #6f675f;
+  --subtle: #786f65;
+  --faint: #a89e91;
+
+  /* Accent. `strong` is the hover state — note it goes *darker* in light
+     mode and *lighter* in dark mode, which is the whole point of naming
+     these by role instead of by lightness number. */
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-light: #6366f1;
+  --accent-soft: #eef0ff;
+  /* Foreground for text sitting on a filled accent fill. White works on the
+     deep light-mode accent, but the dark-mode accent is a bright lilac —
+     white on it is only 3.5:1, so dark ink is used instead. */
+  --on-accent: #ffffff;
+
+  /* Semantic: market up/down, overdue, warnings. `soft` variants are
+     background tints; the base is tuned to stay legible on top of them. */
+  --pos: #15803d;
+  --pos-soft: #dcfce7;
+  --neg: #dc2626;
+  --neg-soft: #fef2f2;
+  --warn-soft: #fde68a;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #0e0e11;
+  --surface: #17171b;
+  --raised: #22222a;
+
+  --line: #26262c;
+  --line-soft: #1f1f25;
+  --line-strong: #35353e;
+
+  --ink: #ededf0;
+  --ink-soft: #d3d3da;
+  --muted: #a0a0aa;
+  --subtle: #82828c;
+  --faint: #5c5c66;
+
+  --accent: #7c7cf5;
+  --accent-strong: #918ff8;
+  --accent-light: #9b99fa;
+  --accent-soft: #1e1b3a;
+  --on-accent: #0e0e11;
+
+  /* Saturated light-mode red/green vibrate against near-black; these are
+     desaturated and lifted so the Finance quote colours stay readable. */
+  --pos: #34d399;
+  --pos-soft: #0c2e22;
+  --neg: #f87171;
+  --neg-soft: #2e1416;
+  --warn-soft: #4a3a0f;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-light: var(--accent-light);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-pos: var(--pos);
+  --color-pos-soft: var(--pos-soft);
+  --color-neg: var(--neg);
+  --color-neg-soft: var(--neg-soft);
+  --color-warn-soft: var(--warn-soft);
+}
+
 body {
-  @apply bg-stone-100 text-stone-800 antialiased;
+  @apply bg-canvas text-ink antialiased;
 }
 
 /* Lighter icon stroke app-wide (Lucide defaults to 2, which reads heavy at

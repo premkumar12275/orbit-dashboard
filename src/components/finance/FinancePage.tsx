@@ -40,12 +40,12 @@ export default function FinancePage({ user, searchWords }: FinancePageProps) {
 
       <StockSearch onAdd={addStock} watchedSymbols={symbols} />
 
-      <div className="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-stone-100">
+      <div className="bg-surface rounded-2xl shadow-sm border border-line overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-line-soft">
           <h2 className="flex items-center gap-2 font-semibold">
-            <TrendingUp className="w-4 h-4 text-indigo-600" /> Watchlist
+            <TrendingUp className="w-4 h-4 text-accent" /> Watchlist
           </h2>
-          <div className="flex items-center gap-2 text-xs text-stone-400">
+          <div className="flex items-center gap-2 text-xs text-subtle">
             {updatedAt && (
               <span>
                 Updated{' '}
@@ -56,7 +56,7 @@ export default function FinancePage({ user, searchWords }: FinancePageProps) {
               onClick={refresh}
               disabled={quotesLoading}
               title="Refresh prices"
-              className="p-1.5 rounded-full hover:bg-stone-100 text-stone-500 disabled:opacity-50"
+              className="p-1.5 rounded-full hover:bg-raised text-muted disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${quotesLoading ? 'animate-spin' : ''}`} />
             </button>
@@ -65,16 +65,16 @@ export default function FinancePage({ user, searchWords }: FinancePageProps) {
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <Loader2 className="w-6 h-6 animate-spin text-stone-400" />
+            <Loader2 className="w-6 h-6 animate-spin text-subtle" />
           </div>
         ) : visibleStocks.length === 0 ? (
-          <p className="px-4 py-12 text-center text-sm text-stone-400">
+          <p className="px-4 py-12 text-center text-sm text-subtle">
             {stocks.length === 0
               ? 'Search for a stock above to build your watchlist.'
               : 'No stocks match your search.'}
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100">
+          <ul className="divide-y divide-line-soft">
             {visibleStocks.map((stock) => (
               <StockRow
                 key={stock.id}
@@ -89,9 +89,9 @@ export default function FinancePage({ user, searchWords }: FinancePageProps) {
       </div>
 
       {(error || quotesError) && (
-        <p className="text-sm text-red-600">{error ?? quotesError}</p>
+        <p className="text-sm text-neg">{error ?? quotesError}</p>
       )}
-      <p className="text-xs text-stone-400">
+      <p className="text-xs text-subtle">
         Prices via Yahoo Finance, refreshed every minute. May be delayed by the exchange.
       </p>
     </main>
@@ -117,7 +117,7 @@ function StockRow({ stock, quote, searchWords, onRemove }: StockRowProps) {
         <p className="font-semibold text-sm">
           <Highlight text={stock.symbol} words={searchWords} />
         </p>
-        <p className="text-xs text-stone-400 truncate">
+        <p className="text-xs text-subtle truncate">
           <Highlight text={quote?.name ?? stock.name ?? ''} words={searchWords} />
         </p>
       </div>
@@ -131,10 +131,10 @@ function StockRow({ stock, quote, searchWords, onRemove }: StockRowProps) {
             <span
               className={`inline-block text-xs font-medium tabular-nums rounded-md px-1.5 py-0.5 min-w-16 text-center ${
                 changePct > 0
-                  ? 'bg-emerald-100 text-emerald-700'
+                  ? 'bg-pos-soft text-pos'
                   : changePct < 0
-                    ? 'bg-red-100 text-red-700'
-                    : 'bg-stone-100 text-stone-500'
+                    ? 'bg-neg-soft text-neg'
+                    : 'bg-canvas text-muted'
               }`}
             >
               {changePct > 0 ? '+' : ''}
@@ -143,13 +143,13 @@ function StockRow({ stock, quote, searchWords, onRemove }: StockRowProps) {
           )}
         </div>
       ) : (
-        <span className="text-xs text-stone-300 shrink-0">—</span>
+        <span className="text-xs text-faint shrink-0">—</span>
       )}
 
       <button
         onClick={() => onRemove(stock.id)}
         title="Remove from watchlist"
-        className="opacity-0 group-hover:opacity-100 shrink-0 p-1 rounded text-stone-300 hover:text-red-600"
+        className="opacity-0 group-hover:opacity-100 shrink-0 p-1 rounded text-faint hover:text-neg"
       >
         <X className="w-4 h-4" />
       </button>
@@ -196,11 +196,11 @@ function StockSearch({ onAdd, watchedSymbols }: StockSearchProps) {
 
   return (
     <div className="relative">
-      <div className="flex items-center gap-2 bg-white rounded-2xl shadow-sm border border-stone-200 px-4 py-3">
+      <div className="flex items-center gap-2 bg-surface rounded-2xl shadow-sm border border-line px-4 py-3">
         {searching ? (
-          <Loader2 className="w-5 h-5 text-stone-400 animate-spin shrink-0" />
+          <Loader2 className="w-5 h-5 text-subtle animate-spin shrink-0" />
         ) : (
-          <Search className="w-5 h-5 text-stone-400 shrink-0" />
+          <Search className="w-5 h-5 text-subtle shrink-0" />
         )}
         <input
           value={query}
@@ -213,7 +213,7 @@ function StockSearch({ onAdd, watchedSymbols }: StockSearchProps) {
       </div>
 
       {open && results.length > 0 && (
-        <ul className="absolute z-20 mt-2 w-full bg-white rounded-xl shadow-lg border border-stone-200 overflow-hidden">
+        <ul className="absolute z-20 mt-2 w-full bg-surface rounded-xl shadow-lg border border-line overflow-hidden">
           {results.map((result) => {
             const watched = watchedSymbols.includes(result.symbol)
             return (
@@ -222,13 +222,13 @@ function StockSearch({ onAdd, watchedSymbols }: StockSearchProps) {
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => handlePick(result)}
                   disabled={watched}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-indigo-50 disabled:opacity-50"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-accent-soft disabled:opacity-50"
                 >
                   <span className="font-semibold text-sm w-24 shrink-0">{result.symbol}</span>
-                  <span className="flex-1 min-w-0 truncate text-sm text-stone-600">
+                  <span className="flex-1 min-w-0 truncate text-sm text-muted">
                     {result.name}
                   </span>
-                  <span className="text-xs text-stone-400 shrink-0">
+                  <span className="text-xs text-subtle shrink-0">
                     {watched ? 'Added' : result.exchange}
                   </span>
                 </button>

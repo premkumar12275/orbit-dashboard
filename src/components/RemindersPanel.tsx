@@ -49,11 +49,11 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 space-y-4">
+    <div className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-4">
       <h2 className="flex items-center gap-2 font-semibold">
-        <AlarmClock className="w-4 h-4 text-indigo-600" /> Reminders
+        <AlarmClock className="w-4 h-4 text-accent" /> Reminders
         {overdue.length > 0 && (
-          <span className="text-xs font-medium bg-red-100 text-red-700 rounded-full px-2 py-0.5">
+          <span className="text-xs font-medium bg-neg-soft text-neg rounded-full px-2 py-0.5">
             {overdue.length} overdue
           </span>
         )}
@@ -64,20 +64,20 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Remind me to…"
-          className="w-full rounded-lg border border-stone-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-lg border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <div className="flex gap-2">
           <input
             type="datetime-local"
             value={dueAt}
             onChange={(e) => setDueAt(e.target.value)}
-            className="flex-1 min-w-0 rounded-lg border border-stone-200 px-3 py-1.5 text-sm text-stone-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="flex-1 min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <button
             type="submit"
             disabled={!text.trim() || !dueAt}
             title="Add reminder"
-            className="rounded-lg bg-indigo-600 text-white px-3 hover:bg-indigo-700 disabled:opacity-40"
+            className="rounded-lg bg-accent text-on-accent px-3 hover:bg-accent-strong disabled:opacity-40"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -85,9 +85,9 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
       </form>
 
       {loading ? (
-        <p className="text-sm text-stone-400">Loading…</p>
+        <p className="text-sm text-subtle">Loading…</p>
       ) : visible.length === 0 ? (
-        <p className="text-sm text-stone-400">
+        <p className="text-sm text-subtle">
           {searchWords.length > 0 ? 'No matching reminders.' : 'No reminders yet.'}
         </p>
       ) : (
@@ -95,7 +95,7 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
           {overdue.length > 0 && (
             <ReminderGroup
               label="Overdue"
-              labelClass="text-red-600"
+              labelClass="text-neg"
               icon={<AlertTriangle className="w-3.5 h-3.5" />}
               reminders={overdue}
               overdue
@@ -107,7 +107,7 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
           {upcoming.length > 0 && (
             <ReminderGroup
               label="Upcoming"
-              labelClass="text-stone-500"
+              labelClass="text-muted"
               reminders={upcoming}
               searchWords={searchWords}
               onToggle={toggleReminder}
@@ -117,7 +117,7 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
           {completed.length > 0 && (
             <ReminderGroup
               label="Done"
-              labelClass="text-stone-400"
+              labelClass="text-subtle"
               reminders={completed}
               searchWords={searchWords}
               onToggle={toggleReminder}
@@ -127,7 +127,7 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
         </div>
       )}
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-neg">{error}</p>}
     </div>
   )
 }
@@ -167,10 +167,10 @@ function ReminderGroup({
             <button
               onClick={() => onToggle(reminder.id, !reminder.done)}
               title={reminder.done ? 'Mark as not done' : 'Mark as done'}
-              className="mt-0.5 shrink-0 text-stone-300 hover:text-indigo-600"
+              className="mt-0.5 shrink-0 text-faint hover:text-accent"
             >
               {reminder.done ? (
-                <CheckCircle2 className="w-4 h-4 text-indigo-500" />
+                <CheckCircle2 className="w-4 h-4 text-accent" />
               ) : (
                 <Circle className="w-4 h-4" />
               )}
@@ -178,19 +178,19 @@ function ReminderGroup({
             <div className="flex-1 min-w-0">
               <p
                 className={`text-sm leading-snug break-words ${
-                  reminder.done ? 'line-through text-stone-400' : 'text-stone-700'
+                  reminder.done ? 'line-through text-subtle' : 'text-ink-soft'
                 }`}
               >
                 <Highlight text={reminder.text} words={searchWords} />
               </p>
-              <p className={`text-xs ${overdue ? 'text-red-500' : 'text-stone-400'}`}>
+              <p className={`text-xs ${overdue ? 'text-neg' : 'text-subtle'}`}>
                 {formatDue(reminder.due_at)}
               </p>
             </div>
             <button
               onClick={() => onRemove(reminder.id)}
               title="Delete reminder"
-              className="opacity-0 group-hover/reminder:opacity-100 shrink-0 p-0.5 rounded text-stone-300 hover:text-red-600"
+              className="opacity-0 group-hover/reminder:opacity-100 shrink-0 p-0.5 rounded text-faint hover:text-neg"
             >
               <X className="w-3.5 h-3.5" />
             </button>

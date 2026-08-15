@@ -45,8 +45,8 @@ export default function NewsPage({ searchWords }: NewsPageProps) {
             onClick={() => setCategory(value)}
             className={`rounded-full px-3 py-1 text-sm font-medium border transition-colors ${
               category === value
-                ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'bg-white text-stone-600 border-stone-200 hover:border-indigo-400'
+                ? 'bg-accent text-on-accent border-accent'
+                : 'bg-surface text-muted border-line hover:border-accent-light'
             }`}
           >
             {label}
@@ -56,42 +56,42 @@ export default function NewsPage({ searchWords }: NewsPageProps) {
           onClick={refresh}
           disabled={loading}
           title="Refresh news"
-          className="ml-auto p-2 rounded-full hover:bg-stone-200 text-stone-500 disabled:opacity-50"
+          className="ml-auto p-2 rounded-full hover:bg-raised text-muted disabled:opacity-50"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+      <div className="bg-surface rounded-2xl shadow-sm border border-line overflow-hidden">
         {loading ? (
           <div className="flex justify-center py-16">
-            <Loader2 className="w-6 h-6 animate-spin text-stone-400" />
+            <Loader2 className="w-6 h-6 animate-spin text-subtle" />
           </div>
         ) : visible.length === 0 ? (
-          <p className="px-4 py-16 text-center text-sm text-stone-400">
-            <Newspaper className="w-10 h-10 mx-auto mb-2 text-stone-300" />
+          <p className="px-4 py-16 text-center text-sm text-subtle">
+            <Newspaper className="w-10 h-10 mx-auto mb-2 text-faint" />
             {articles.length === 0 ? 'No news right now.' : 'No headlines match your search.'}
           </p>
         ) : (
-          <ul className="divide-y divide-stone-100">
+          <ul className="divide-y divide-line-soft">
             {visible.map((article) => (
               <li key={article.link}>
                 <a
                   href={article.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 px-4 py-3 hover:bg-stone-50"
+                  className="group flex items-start gap-3 px-4 py-3 hover:bg-raised"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium leading-snug text-stone-800 group-hover:text-indigo-700 break-words">
+                    <p className="text-sm font-medium leading-snug text-ink group-hover:text-accent-strong break-words">
                       <Highlight text={article.title} words={searchWords} />
                     </p>
-                    <p className="text-xs text-stone-400 mt-0.5">
+                    <p className="text-xs text-subtle mt-0.5">
                       <Highlight text={article.source} words={searchWords} />
                       {article.publishedAt && ` · ${relativeTime(article.publishedAt)}`}
                     </p>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 mt-1 shrink-0 text-stone-300 group-hover:text-indigo-400" />
+                  <ExternalLink className="w-3.5 h-3.5 mt-1 shrink-0 text-faint group-hover:text-accent-light" />
                 </a>
               </li>
             ))}
@@ -99,8 +99,8 @@ export default function NewsPage({ searchWords }: NewsPageProps) {
         )}
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <p className="text-xs text-stone-400">Headlines via Google News.</p>
+      {error && <p className="text-sm text-neg">{error}</p>}
+      <p className="text-xs text-subtle">Headlines via Google News.</p>
     </main>
   )
 }

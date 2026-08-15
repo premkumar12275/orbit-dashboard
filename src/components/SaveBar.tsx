@@ -64,10 +64,10 @@ export default function SaveBar({ onSave }: SaveBarProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 space-y-3"
+      className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-3"
     >
       <div className="flex items-center gap-2">
-        <Link2 className="w-5 h-5 text-stone-400 shrink-0" />
+        <Link2 className="w-5 h-5 text-subtle shrink-0" />
         <input
           value={url}
           onChange={(e) => setUrl(e.target.value)}
@@ -77,14 +77,14 @@ export default function SaveBar({ onSave }: SaveBarProps) {
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="text-sm text-stone-500 hover:text-indigo-600 shrink-0 hidden sm:inline"
+          className="text-sm text-muted hover:text-accent shrink-0 hidden sm:inline"
         >
           {expanded ? 'Hide details' : 'Add details'}
         </button>
         <button
           type="submit"
           disabled={busy || !url.trim()}
-          className="flex items-center gap-1 rounded-full bg-indigo-600 text-white px-4 py-2 text-sm font-medium hover:bg-indigo-700 disabled:opacity-40 shrink-0"
+          className="flex items-center gap-1 rounded-full bg-accent text-on-accent px-4 py-2 text-sm font-medium hover:bg-accent-strong disabled:opacity-40 shrink-0"
         >
           {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
           Save
@@ -92,31 +92,31 @@ export default function SaveBar({ onSave }: SaveBarProps) {
       </div>
 
       {expanded && (
-        <div className="grid gap-2 sm:grid-cols-2 pt-2 border-t border-stone-100">
+        <div className="grid gap-2 sm:grid-cols-2 pt-2 border-t border-line-soft">
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Name (optional)"
-            className="rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <input
             value={tags}
             onChange={(e) => setTags(e.target.value)}
             placeholder="Tags, comma separated (optional)"
-            className="rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description (optional)"
             rows={2}
-            className="sm:col-span-2 rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+            className="sm:col-span-2 rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
           />
         </div>
       )}
 
       {error && (
-        <p className="flex items-center gap-1 text-sm text-red-600">
+        <p className="flex items-center gap-1 text-sm text-neg">
           <X className="w-4 h-4" /> {error}
         </p>
       )}

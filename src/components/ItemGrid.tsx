@@ -38,7 +38,7 @@ export default function ItemGrid({
 
   if (sections.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 py-20 text-stone-400">
+      <div className="flex flex-col items-center gap-3 py-20 text-subtle">
         {hasFilters ? (
           <>
             <SearchX className="w-10 h-10" />
@@ -65,9 +65,9 @@ export default function ItemGrid({
 
         return (
           <section key={section.key}>
-            <h2 className="flex items-baseline gap-2 mb-3 text-sm font-semibold uppercase tracking-wide text-stone-500">
+            <h2 className="flex items-baseline gap-2 mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
               {section.label}
-              <span className="text-xs font-normal text-stone-400">
+              <span className="text-xs font-normal text-subtle">
                 {section.items.length}
               </span>
             </h2>
@@ -86,7 +86,7 @@ export default function ItemGrid({
             {(hiddenCount > 0 || expanded) && (
               <button
                 onClick={() => toggleExpanded(section.key)}
-                className="flex items-center gap-1 mx-auto text-sm text-indigo-600 hover:text-indigo-800 font-medium"
+                className="flex items-center gap-1 mx-auto text-sm text-accent hover:text-accent-strong font-medium"
               >
                 {expanded ? (
                   <>

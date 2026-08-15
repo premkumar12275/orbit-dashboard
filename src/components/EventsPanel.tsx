@@ -106,9 +106,9 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 space-y-4">
+    <div className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-4">
       <h2 className="flex items-center gap-2 font-semibold">
-        <CalendarDays className="w-4 h-4 text-indigo-600" /> Events
+        <CalendarDays className="w-4 h-4 text-accent" /> Events
       </h2>
 
       <form onSubmit={handleAdd} className="space-y-2">
@@ -116,15 +116,15 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="What's happening?"
-          className="w-full rounded-lg border border-stone-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-lg border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
-        <div className="grid grid-cols-[1fr_auto] gap-2 items-center text-xs text-stone-500">
+        <div className="grid grid-cols-[1fr_auto] gap-2 items-center text-xs text-muted">
           <input
             type="datetime-local"
             value={startsAt}
             onChange={(e) => handleStartChange(e.target.value)}
             title="Start"
-            className="min-w-0 rounded-lg border border-stone-200 px-3 py-1.5 text-sm text-stone-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <span>from</span>
           <input
@@ -133,35 +133,35 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
             min={startsAt || undefined}
             onChange={(e) => setEndsAt(e.target.value)}
             title="End"
-            className="min-w-0 rounded-lg border border-stone-200 px-3 py-1.5 text-sm text-stone-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <button
             type="submit"
             disabled={!valid}
             title="Add event"
-            className="rounded-lg bg-indigo-600 text-white px-3 py-1.5 hover:bg-indigo-700 disabled:opacity-40 justify-self-stretch"
+            className="rounded-lg bg-accent text-on-accent px-3 py-1.5 hover:bg-accent-strong disabled:opacity-40 justify-self-stretch"
           >
             <Plus className="w-4 h-4 mx-auto" />
           </button>
         </div>
         {startsAt && endsAt && endsAt > startsAt && (
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-subtle">
             Duration: {formatDuration(startsAt, endsAt)}
           </p>
         )}
       </form>
 
       {loading ? (
-        <p className="text-sm text-stone-400">Loading…</p>
+        <p className="text-sm text-subtle">Loading…</p>
       ) : visible.length === 0 ? (
-        <p className="text-sm text-stone-400">
+        <p className="text-sm text-subtle">
           {searchWords.length > 0 ? 'No matching events.' : 'No events yet.'}
         </p>
       ) : (
         <div className="space-y-3">
           {dayGroups.map((group) => (
             <div key={group.key}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-stone-500 mb-1">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted mb-1">
                 {group.label}
               </h3>
               <ul className="space-y-1.5">
@@ -179,7 +179,7 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
           ))}
           {past.length > 0 && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-stone-400 mb-1">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-subtle mb-1">
                 Past
               </h3>
               <ul className="space-y-1.5 opacity-60">
@@ -199,7 +199,7 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
         </div>
       )}
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-neg">{error}</p>}
     </div>
   )
 }
@@ -217,15 +217,15 @@ function EventRow({ event, now, searchWords, onRemove, showDate = false }: Event
   return (
     <li className="group/event flex items-start gap-2">
       <div className="flex-1 min-w-0">
-        <p className="text-sm leading-snug text-stone-700 break-words">
+        <p className="text-sm leading-snug text-ink-soft break-words">
           <Highlight text={event.title} words={searchWords} />
           {ongoing && (
-            <span className="ml-1.5 text-xs font-medium bg-emerald-100 text-emerald-700 rounded-full px-1.5 py-0.5">
+            <span className="ml-1.5 text-xs font-medium bg-pos-soft text-pos rounded-full px-1.5 py-0.5">
               now
             </span>
           )}
         </p>
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-subtle">
           {showDate &&
             `${new Date(event.starts_at).toLocaleDateString('nb-NO', {
               day: 'numeric',
@@ -238,7 +238,7 @@ function EventRow({ event, now, searchWords, onRemove, showDate = false }: Event
       <button
         onClick={() => onRemove(event.id)}
         title="Delete event"
-        className="opacity-0 group-hover/event:opacity-100 shrink-0 p-0.5 rounded text-stone-300 hover:text-red-600"
+        className="opacity-0 group-hover/event:opacity-100 shrink-0 p-0.5 rounded text-faint hover:text-neg"
       >
         <X className="w-3.5 h-3.5" />
       </button>

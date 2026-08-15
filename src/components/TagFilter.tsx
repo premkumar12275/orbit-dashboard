@@ -17,8 +17,8 @@ export default function TagFilter({ tags, activeTag, onSelect }: TagFilterProps)
           onClick={() => onSelect(activeTag === tag ? null : tag)}
           className={`flex items-center gap-1 text-sm rounded-full px-3 py-1 border transition-colors ${
             activeTag === tag
-              ? 'bg-indigo-600 text-white border-indigo-600'
-              : 'bg-white text-stone-600 border-stone-200 hover:border-indigo-400'
+              ? 'bg-accent text-on-accent border-accent'
+              : 'bg-surface text-muted border-line hover:border-accent-light'
           }`}
         >
           #{tag}

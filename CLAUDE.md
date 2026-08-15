@@ -87,6 +87,24 @@ each user only sees their own items.
 - Custom hooks for all data fetching
 - storageService functions are all async and return { data, error }
 - Tailwind for all styling — no inline styles, no CSS modules
+- Colour comes only from the semantic theme tokens defined in
+  `src/index.css` — `canvas` (page), `surface` (cards), `raised` (hover
+  fills), `line`/`line-soft`/`line-strong` (borders),
+  `ink`/`ink-soft`/`muted`/`subtle`/`faint` (text),
+  `accent`/`accent-strong` (hover)/`accent-light`/`accent-soft`, and
+  `pos`/`neg`/`warn-soft` for market up-down, overdue and warnings. Never
+  write a raw palette class (`bg-white`, `text-stone-400`, `bg-indigo-600`)
+  in a component — it will not follow the theme. Raw values live on
+  `:root` and `[data-theme='dark']`; `@theme inline` maps them to
+  utilities *by reference*, which is what makes the runtime switch work,
+  so a new theme is one block in `index.css` and nothing else. Text on a
+  filled `bg-accent` uses `text-on-accent`, never `text-white` — the
+  dark-mode accent is a bright lilac that needs dark ink
+- Theme is `light`/`dark` on `data-theme` on `<html>`, owned by
+  `src/hooks/useTheme.ts` (persisted in localStorage, defaults to the OS
+  preference) with a toggle in `Header`. The inline script in `index.html`
+  applies the same resolution before first paint to avoid a flash — keep
+  the two in sync
 - User-supplied text (link titles/URLs, to-do and reminder text, headlines)
   must never widen the layout: give the flex child holding it `min-w-0`
   and the text `break-words`, and clamp where a fixed height matters
