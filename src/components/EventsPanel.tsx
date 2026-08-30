@@ -106,8 +106,8 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
   }
 
   return (
-    <div className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-4">
-      <h2 className="flex items-center gap-2 font-semibold">
+    <div className="bg-surface rounded-card shadow-card p-6 space-y-4">
+      <h2 className="flex items-center gap-2 font-display text-xl font-medium tracking-tight">
         <CalendarDays className="w-4 h-4 text-accent" /> Events
       </h2>
 
@@ -116,7 +116,7 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="What's happening?"
-          className="w-full rounded-lg border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full rounded-control border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <div className="grid grid-cols-[1fr_auto] gap-2 items-center text-xs text-muted">
           <input
@@ -124,7 +124,7 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
             value={startsAt}
             onChange={(e) => handleStartChange(e.target.value)}
             title="Start"
-            className="min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
+            className="min-w-0 rounded-control border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <span>from</span>
           <input
@@ -133,13 +133,13 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
             min={startsAt || undefined}
             onChange={(e) => setEndsAt(e.target.value)}
             title="End"
-            className="min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
+            className="min-w-0 rounded-control border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <button
             type="submit"
             disabled={!valid}
             title="Add event"
-            className="rounded-lg bg-accent text-on-accent px-3 py-1.5 hover:bg-accent-strong disabled:opacity-40 justify-self-stretch"
+            className="rounded-control bg-accent text-on-accent px-3 py-1.5 hover:bg-accent-strong disabled:opacity-40 justify-self-stretch"
           >
             <Plus className="w-4 h-4 mx-auto" />
           </button>
@@ -161,7 +161,7 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
         <div className="space-y-3">
           {dayGroups.map((group) => (
             <div key={group.key}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted mb-1">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted mb-1">
                 {group.label}
               </h3>
               <ul className="space-y-1.5">
@@ -179,7 +179,7 @@ export default function EventsPanel({ user, searchWords }: EventsPanelProps) {
           ))}
           {past.length > 0 && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-subtle mb-1">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-subtle mb-1">
                 Past
               </h3>
               <ul className="space-y-1.5 opacity-60">
@@ -238,7 +238,7 @@ function EventRow({ event, now, searchWords, onRemove, showDate = false }: Event
       <button
         onClick={() => onRemove(event.id)}
         title="Delete event"
-        className="opacity-0 group-hover/event:opacity-100 shrink-0 p-0.5 rounded text-faint hover:text-neg"
+        className="opacity-0 group-hover/event:opacity-100 shrink-0 p-0.5 rounded-control text-faint hover:text-neg"
       >
         <X className="w-3.5 h-3.5" />
       </button>

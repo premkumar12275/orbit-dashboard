@@ -49,8 +49,8 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
   }
 
   return (
-    <div className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-4">
-      <h2 className="flex items-center gap-2 font-semibold">
+    <div className="bg-surface rounded-card shadow-card p-6 space-y-4">
+      <h2 className="flex items-center gap-2 font-display text-xl font-medium tracking-tight">
         <AlarmClock className="w-4 h-4 text-accent" /> Reminders
         {overdue.length > 0 && (
           <span className="text-xs font-medium bg-neg-soft text-neg rounded-full px-2 py-0.5">
@@ -64,20 +64,20 @@ export default function RemindersPanel({ user, searchWords }: RemindersPanelProp
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Remind me to…"
-          className="w-full rounded-lg border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full rounded-control border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <div className="flex gap-2">
           <input
             type="datetime-local"
             value={dueAt}
             onChange={(e) => setDueAt(e.target.value)}
-            className="flex-1 min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
+            className="flex-1 min-w-0 rounded-control border border-line px-3 py-1.5 text-sm text-muted focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <button
             type="submit"
             disabled={!text.trim() || !dueAt}
             title="Add reminder"
-            className="rounded-lg bg-accent text-on-accent px-3 hover:bg-accent-strong disabled:opacity-40"
+            className="rounded-control bg-accent text-on-accent px-3 hover:bg-accent-strong disabled:opacity-40"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -156,7 +156,7 @@ function ReminderGroup({
   return (
     <div>
       <h3
-        className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-wide mb-1 ${labelClass}`}
+        className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] mb-1 ${labelClass}`}
       >
         {icon}
         {label}
@@ -190,7 +190,7 @@ function ReminderGroup({
             <button
               onClick={() => onRemove(reminder.id)}
               title="Delete reminder"
-              className="opacity-0 group-hover/reminder:opacity-100 shrink-0 p-0.5 rounded text-faint hover:text-neg"
+              className="opacity-0 group-hover/reminder:opacity-100 shrink-0 p-0.5 rounded-control text-faint hover:text-neg"
             >
               <X className="w-3.5 h-3.5" />
             </button>

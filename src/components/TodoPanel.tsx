@@ -39,8 +39,8 @@ export default function TodoPanel({ user, searchWords }: TodoPanelProps) {
   }
 
   return (
-    <div className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-4">
-      <h2 className="flex items-center gap-2 font-semibold">
+    <div className="bg-surface rounded-card shadow-card p-6 space-y-4">
+      <h2 className="flex items-center gap-2 font-display text-xl font-medium tracking-tight">
         <ListTodo className="w-4 h-4 text-accent" /> To-do lists
       </h2>
 
@@ -49,13 +49,13 @@ export default function TodoPanel({ user, searchWords }: TodoPanelProps) {
           value={newListName}
           onChange={(e) => setNewListName(e.target.value)}
           placeholder="New list name…"
-          className="flex-1 min-w-0 rounded-lg border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+          className="flex-1 min-w-0 rounded-control border border-line px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={!newListName.trim()}
           title="Create list"
-          className="rounded-lg bg-accent text-on-accent px-3 hover:bg-accent-strong disabled:opacity-40"
+          className="rounded-control bg-accent text-on-accent px-3 hover:bg-accent-strong disabled:opacity-40"
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -142,7 +142,7 @@ function ListBlock({
           <button
             onClick={() => setConfirming(true)}
             title="Delete list"
-            className="p-1 rounded text-faint hover:bg-neg-soft hover:text-neg"
+            className="p-1 rounded-control text-faint hover:bg-neg-soft hover:text-neg"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -173,7 +173,7 @@ function ListBlock({
             <button
               onClick={() => onRemoveTodo(todo.id)}
               title="Delete item"
-              className="opacity-0 group-hover/todo:opacity-100 shrink-0 p-0.5 rounded text-faint hover:text-neg"
+              className="opacity-0 group-hover/todo:opacity-100 shrink-0 p-0.5 rounded-control text-faint hover:text-neg"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -186,13 +186,13 @@ function ListBlock({
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Add an item…"
-          className="flex-1 min-w-0 rounded-lg border border-line px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+          className="flex-1 min-w-0 rounded-control border border-line px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <button
           type="submit"
           disabled={!text.trim()}
           title="Add item"
-          className="rounded-lg text-accent hover:bg-accent-soft px-2 disabled:opacity-40"
+          className="rounded-control text-accent hover:bg-accent-soft px-2 disabled:opacity-40"
         >
           <Plus className="w-4 h-4" />
         </button>

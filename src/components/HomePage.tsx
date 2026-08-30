@@ -118,9 +118,9 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
   const name = user.email?.split('@')[0] ?? 'there'
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <main className="max-w-6xl mx-auto px-4 py-10 space-y-10">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="font-display text-display font-normal tracking-tight">
           {greeting(now)}, {name}
         </h1>
         <p className="text-sm text-muted">
@@ -140,7 +140,7 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
 
       <section className="space-y-2">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center gap-2 font-semibold">
+          <h2 className="flex items-center gap-2 font-display text-xl font-medium tracking-tight">
             <LineChart className="w-4 h-4 text-accent" /> Markets
           </h2>
           <OpenButton page="finance" onNavigate={onNavigate} />
@@ -270,7 +270,7 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
                       className="flex items-center gap-2 group"
                     >
                       {icon && (
-                        <img src={icon} alt="" className="w-4 h-4 rounded object-cover shrink-0" />
+                        <img src={icon} alt="" className="w-4 h-4 rounded-control object-cover shrink-0" />
                       )}
                       <span className="flex-1 min-w-0 truncate text-sm text-ink-soft group-hover:text-accent">
                         <Highlight
@@ -332,9 +332,9 @@ function DigestCard({
   children: React.ReactNode
 }) {
   return (
-    <section className="bg-surface rounded-2xl shadow-sm border border-line p-4 flex flex-col gap-3">
+    <section className="bg-surface rounded-card shadow-card p-6 flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 font-semibold">
+        <h2 className="flex items-center gap-2 font-display text-xl font-medium tracking-tight">
           <Icon className="w-4 h-4 text-accent" /> {title}
         </h2>
         <OpenButton page={page} onNavigate={onNavigate} />

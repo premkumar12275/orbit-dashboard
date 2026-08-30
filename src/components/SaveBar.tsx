@@ -64,7 +64,7 @@ export default function SaveBar({ onSave }: SaveBarProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-surface rounded-2xl shadow-sm border border-line p-4 space-y-3"
+      className="bg-surface rounded-card shadow-card p-6 space-y-3"
     >
       <div className="flex items-center gap-2">
         <Link2 className="w-5 h-5 text-subtle shrink-0" />
@@ -97,20 +97,20 @@ export default function SaveBar({ onSave }: SaveBarProps) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Name (optional)"
-            className="rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="rounded-control border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <input
             value={tags}
             onChange={(e) => setTags(e.target.value)}
             placeholder="Tags, comma separated (optional)"
-            className="rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="rounded-control border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description (optional)"
             rows={2}
-            className="sm:col-span-2 rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+            className="sm:col-span-2 rounded-control border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
           />
         </div>
       )}

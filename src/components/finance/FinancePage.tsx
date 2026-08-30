@@ -35,14 +35,14 @@ export default function FinancePage({ user, searchWords }: FinancePageProps) {
   )
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+    <main className="max-w-3xl mx-auto px-4 py-10 space-y-10">
       <IndicesStrip quotes={quotes} />
 
       <StockSearch onAdd={addStock} watchedSymbols={symbols} />
 
-      <div className="bg-surface rounded-2xl shadow-sm border border-line overflow-hidden">
+      <div className="bg-surface rounded-card shadow-card overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-line-soft">
-          <h2 className="flex items-center gap-2 font-semibold">
+          <h2 className="flex items-center gap-2 font-display text-xl font-medium tracking-tight">
             <TrendingUp className="w-4 h-4 text-accent" /> Watchlist
           </h2>
           <div className="flex items-center gap-2 text-xs text-subtle">
@@ -129,7 +129,7 @@ function StockRow({ stock, quote, searchWords, onRemove }: StockRowProps) {
           </p>
           {changePct !== null && (
             <span
-              className={`inline-block text-xs font-medium tabular-nums rounded-md px-1.5 py-0.5 min-w-16 text-center ${
+              className={`inline-block text-xs font-medium tabular-nums rounded-control px-1.5 py-0.5 min-w-16 text-center ${
                 changePct > 0
                   ? 'bg-pos-soft text-pos'
                   : changePct < 0
@@ -149,7 +149,7 @@ function StockRow({ stock, quote, searchWords, onRemove }: StockRowProps) {
       <button
         onClick={() => onRemove(stock.id)}
         title="Remove from watchlist"
-        className="opacity-0 group-hover:opacity-100 shrink-0 p-1 rounded text-faint hover:text-neg"
+        className="opacity-0 group-hover:opacity-100 shrink-0 p-1 rounded-control text-faint hover:text-neg"
       >
         <X className="w-4 h-4" />
       </button>
@@ -196,7 +196,7 @@ function StockSearch({ onAdd, watchedSymbols }: StockSearchProps) {
 
   return (
     <div className="relative">
-      <div className="flex items-center gap-2 bg-surface rounded-2xl shadow-sm border border-line px-4 py-3">
+      <div className="flex items-center gap-2 bg-surface rounded-card shadow-card px-4 py-3">
         {searching ? (
           <Loader2 className="w-5 h-5 text-subtle animate-spin shrink-0" />
         ) : (
@@ -213,7 +213,7 @@ function StockSearch({ onAdd, watchedSymbols }: StockSearchProps) {
       </div>
 
       {open && results.length > 0 && (
-        <ul className="absolute z-20 mt-2 w-full bg-surface rounded-xl shadow-lg border border-line overflow-hidden">
+        <ul className="absolute z-20 mt-2 w-full bg-surface rounded-card shadow-card-hover overflow-hidden">
           {results.map((result) => {
             const watched = watchedSymbols.includes(result.symbol)
             return (

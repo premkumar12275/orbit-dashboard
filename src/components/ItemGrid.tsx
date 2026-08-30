@@ -65,7 +65,7 @@ export default function ItemGrid({
 
         return (
           <section key={section.key}>
-            <h2 className="flex items-baseline gap-2 mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
+            <h2 className="flex items-baseline gap-2 mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
               {section.label}
               <span className="text-xs font-normal text-subtle">
                 {section.items.length}

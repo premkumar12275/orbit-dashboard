@@ -18,7 +18,7 @@ export default function Highlight({ text, words }: HighlightProps) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <mark key={i} className="bg-warn-soft text-inherit rounded-sm">
+          <mark key={i} className="bg-warn-soft text-inherit rounded-control">
             {part}
           </mark>
         ) : (

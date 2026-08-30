@@ -55,7 +55,7 @@ export default function ItemCard({
   }
 
   return (
-    <div className="group bg-surface rounded-2xl shadow-sm border border-line overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+    <div className="group bg-surface rounded-card shadow-card overflow-hidden flex flex-col hover:shadow-card-hover transition-shadow">
       {thumbnail && (
         <a href={item.url} target="_blank" rel="noopener noreferrer">
           <img
@@ -75,20 +75,20 @@ export default function ItemCard({
             onChange={(e) => setDraftTitle(e.target.value)}
             placeholder="Name"
             autoFocus
-            className="w-full rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-control border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <textarea
             value={draftDescription}
             onChange={(e) => setDraftDescription(e.target.value)}
             placeholder="Description"
             rows={3}
-            className="w-full rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+            className="w-full rounded-control border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
           />
           <input
             value={draftTags}
             onChange={(e) => setDraftTags(e.target.value)}
             placeholder="Tags, comma separated"
-            className="w-full rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-control border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
           {editError && <p className="text-sm text-neg">{editError}</p>}
           <div className="flex items-center justify-end gap-2 pt-1">
@@ -118,7 +118,7 @@ export default function ItemCard({
             className="flex items-start gap-2 hover:text-accent"
           >
             {favicon && !thumbnail && (
-              <img src={favicon} alt="" className="w-5 h-5 mt-0.5 rounded" />
+              <img src={favicon} alt="" className="w-5 h-5 mt-0.5 rounded-control" />
             )}
             {/* min-w-0 lets this flex child shrink below the min-content
                 width of a long unbroken URL; line-clamp caps it at two
@@ -172,14 +172,14 @@ export default function ItemCard({
                 <button
                   onClick={startEditing}
                   title="Edit"
-                  className="p-1 rounded hover:bg-accent-soft hover:text-accent"
+                  className="p-1 rounded-control hover:bg-accent-soft hover:text-accent"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => setConfirming(true)}
                   title="Delete"
-                  className="p-1 rounded hover:bg-neg-soft hover:text-neg"
+                  className="p-1 rounded-control hover:bg-neg-soft hover:text-neg"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

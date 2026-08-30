@@ -1,89 +1,91 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Theme tokens.
+   Theme tokens — "Editorial" direction.
 
    Raw values live on :root / [data-theme='dark'] as plain custom properties;
-   `@theme inline` then maps them to Tailwind color utilities *by reference*
+   `@theme inline` then maps them to Tailwind utilities *by reference*
    (`var(--canvas)`, not the resolved value), which is what makes flipping
    `data-theme` on <html> re-theme the whole app at runtime.
 
    Components must only ever use the semantic names (bg-surface, text-muted,
-   border-line…) — never bg-white or text-stone-400. A new theme is then a
-   single block in this file.
+   rounded-card, shadow-card…) — never bg-white, text-stone-400 or a raw
+   radius. A new theme is then a single block in this file.
 --------------------------------------------------------------------------- */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces, lightest-to-darkest by elevation. */
-  --canvas: #ede9e3;      /* page background — warm sand */
-  --surface: #fffdfb;     /* cards, panels, inputs */
-  --raised: #e4ded6;      /* hover fills on top of surface */
+  /* Surfaces. A cool blue-grey paper rather than warm cream, so the plum
+     accent stays the only warm thing on the page. */
+  --canvas: #eceef0;
+  --surface: #fbfcfd;
+  --raised: #e3e6e9;
 
-  /* Hairlines. */
-  --line: #e0d9cf;
-  --line-soft: #ede8e1;
-  --line-strong: #cfc6b9;
+  --line: #dfe3e6;
+  --line-soft: #e9ecef;
+  --line-strong: #cbd1d7;
 
-  /* Text, strongest-to-weakest. */
-  --ink: #2b2724;
-  --ink-soft: #453f39;
-  --muted: #6f675f;
-  --subtle: #786f65;
-  --faint: #a89e91;
+  --ink: #171a1d;
+  --ink-soft: #3c434a;
+  --muted: #5f666e;
+  --subtle: #767e87;
+  --faint: #a3abb3;
 
-  /* Accent. `strong` is the hover state — note it goes *darker* in light
-     mode and *lighter* in dark mode, which is the whole point of naming
-     these by role instead of by lightness number. */
-  --accent: #4f46e5;
-  --accent-strong: #4338ca;
-  --accent-light: #6366f1;
-  --accent-soft: #eef0ff;
-  /* Foreground for text sitting on a filled accent fill. White works on the
-     deep light-mode accent, but the dark-mode accent is a bright lilac —
-     white on it is only 3.5:1, so dark ink is used instead. */
+  /* Accent. `strong` is the hover — it goes darker in light mode and
+     lighter in dark mode, which is why these are named by role. */
+  --accent: #6d4360;
+  --accent-strong: #55314b;
+  --accent-light: #8a5a7c;
+  --accent-soft: #f0e8ee;
   --on-accent: #ffffff;
 
-  /* Semantic: market up/down, overdue, warnings. `soft` variants are
-     background tints; the base is tuned to stay legible on top of them. */
-  --pos: #15803d;
-  --pos-soft: #dcfce7;
-  --neg: #dc2626;
-  --neg-soft: #fef2f2;
-  --warn-soft: #fde68a;
+  --pos: #2f6b47;
+  --pos-soft: #dceee4;
+  --neg: #a33131;
+  --neg-soft: #f7e8e8;
+  --warn-soft: #f2e3c4;
+
+  /* Editorial cards carry no border — elevation alone separates them from
+     the ground, so the shadow has to do real work. */
+  --card-shadow: 0 1px 2px rgba(23, 26, 29, .05), 0 8px 24px -12px rgba(23, 26, 29, .14);
+  --card-shadow-hover: 0 2px 4px rgba(23, 26, 29, .06), 0 14px 32px -14px rgba(23, 26, 29, .2);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --canvas: #0e0e11;
-  --surface: #17171b;
-  --raised: #22222a;
+  /* Dark ink-on-paper rather than pure black. Shadows are near-invisible on
+     a dark ground, so separation comes from `surface` being lighter than
+     `canvas` — the same job the shadow does in light mode. */
+  --canvas: #14171a;
+  --surface: #1c2025;
+  --raised: #262b31;
 
-  --line: #26262c;
-  --line-soft: #1f1f25;
-  --line-strong: #35353e;
+  --line: #2b3138;
+  --line-soft: #222730;
+  --line-strong: #3a424b;
 
-  --ink: #ededf0;
-  --ink-soft: #d3d3da;
-  --muted: #a0a0aa;
-  --subtle: #82828c;
-  --faint: #5c5c66;
+  --ink: #e9ebed;
+  --ink-soft: #c9ced3;
+  --muted: #98a0a8;
+  --subtle: #7c848d;
+  --faint: #5a626b;
 
-  --accent: #7c7cf5;
-  --accent-strong: #918ff8;
-  --accent-light: #9b99fa;
-  --accent-soft: #1e1b3a;
-  --on-accent: #0e0e11;
+  --accent: #c891b4;
+  --accent-strong: #d9abc8;
+  --accent-light: #dbb0cb;
+  --accent-soft: #2e2331;
+  --on-accent: #1a1016;
 
-  /* Saturated light-mode red/green vibrate against near-black; these are
-     desaturated and lifted so the Finance quote colours stay readable. */
-  --pos: #34d399;
-  --pos-soft: #0c2e22;
-  --neg: #f87171;
-  --neg-soft: #2e1416;
-  --warn-soft: #4a3a0f;
+  --pos: #4fc78f;
+  --pos-soft: #102c20;
+  --neg: #ef8585;
+  --neg-soft: #2e1618;
+  --warn-soft: #463818;
+
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  --card-shadow-hover: 0 4px 16px -6px rgba(0, 0, 0, .55);
 }
 
 @theme inline {
@@ -112,10 +114,34 @@
   --color-neg: var(--neg);
   --color-neg-soft: var(--neg-soft);
   --color-warn-soft: var(--warn-soft);
+
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
+}
+
+@theme {
+  /* Newsreader carries anything that names something; Public Sans does the
+     reading. Both are loaded in index.html. */
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", ui-serif, Georgia, Cambria, serif;
+
+  /* One flat radius language. Cards and controls differ by a single pixel;
+     `rounded-full` stays for pills and avatars. */
+  --radius-card: 4px;
+  --radius-control: 3px;
+
+  /* The body scale runs a step larger than Tailwind's default — 15px reading
+     text, 12.5px meta — so the display size can open a real gap above it. */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-xs: 0.78125rem;
+  --text-xs--line-height: 1.45;
+  --text-display: 2.375rem;
+  --text-display--line-height: 1.12;
 }
 
 body {
-  @apply bg-canvas text-ink antialiased;
+  @apply bg-canvas text-ink font-sans antialiased;
 }
 
 /* Lighter icon stroke app-wide (Lucide defaults to 2, which reads heavy at

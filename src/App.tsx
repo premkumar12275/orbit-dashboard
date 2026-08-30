@@ -52,13 +52,13 @@ export default function App() {
   if (!isSupabaseConfigured) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="max-w-md bg-surface rounded-2xl shadow-sm border border-line p-6 text-sm leading-relaxed">
-          <h1 className="font-semibold text-base mb-2">Supabase not configured</h1>
+        <div className="max-w-md bg-surface rounded-card shadow-card p-6 text-sm leading-relaxed">
+          <h1 className="font-display text-2xl font-normal mb-2">Supabase not configured</h1>
           <p>
-            Copy <code className="bg-canvas px-1 rounded">.env.example</code> to{' '}
-            <code className="bg-canvas px-1 rounded">.env</code> and fill in{' '}
-            <code className="bg-canvas px-1 rounded">VITE_SUPABASE_URL</code> and{' '}
-            <code className="bg-canvas px-1 rounded">VITE_SUPABASE_PUBLISHABLE_KEY</code> from
+            Copy <code className="bg-canvas px-1 rounded-control">.env.example</code> to{' '}
+            <code className="bg-canvas px-1 rounded-control">.env</code> and fill in{' '}
+            <code className="bg-canvas px-1 rounded-control">VITE_SUPABASE_URL</code> and{' '}
+            <code className="bg-canvas px-1 rounded-control">VITE_SUPABASE_PUBLISHABLE_KEY</code> from
             your Supabase project settings, then restart the dev server.
           </p>
         </div>

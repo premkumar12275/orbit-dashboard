@@ -52,7 +52,7 @@ function NavButtons({
         const base =
           variant === 'inline'
             ? 'flex items-center gap-1.5 rounded-full px-3 py-1 text-sm'
-            : 'flex flex-1 flex-col items-center gap-0.5 rounded-lg py-1.5 text-[11px]'
+            : 'flex flex-1 flex-col items-center gap-0.5 rounded-control py-1.5 text-[11px]'
         return (
           <button
             key={navPage}
@@ -92,7 +92,7 @@ export default function Header({
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 shrink-0">
             <BrainCircuit className="w-6 h-6 text-accent" />
-            <span className="font-bold tracking-tight hidden sm:inline">Orbit</span>
+            <span className="font-display text-lg font-medium tracking-tight hidden sm:inline">Orbit</span>
           </div>
 
           {/* Inline nav on tablet/desktop only. */}

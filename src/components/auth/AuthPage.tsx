@@ -35,14 +35,14 @@ export default function AuthPage() {
       <div className="w-full max-w-sm">
         <div className="flex items-center justify-center gap-2 mb-8">
           <BrainCircuit className="w-8 h-8 text-accent" />
-          <h1 className="text-2xl font-bold tracking-tight">Orbit</h1>
+          <h1 className="font-display text-display font-normal tracking-tight">Orbit</h1>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-surface rounded-2xl shadow-sm border border-line p-6 space-y-4"
+          className="bg-surface rounded-card shadow-card p-6 space-y-4"
         >
-          <h2 className="text-lg font-semibold">
+          <h2 className="font-display text-2xl font-normal tracking-tight">
             {mode === 'signin' ? 'Sign in' : 'Create your account'}
           </h2>
 
@@ -52,7 +52,7 @@ export default function AuthPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
-            className="w-full rounded-lg border border-line-strong px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-control border border-line-strong px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
           />
           <input
             type="password"
@@ -61,7 +61,7 @@ export default function AuthPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Password (min 6 characters)"
-            className="w-full rounded-lg border border-line-strong px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-control border border-line-strong px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
           />
 
           {message && (
@@ -77,7 +77,7 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full flex items-center justify-center gap-2 rounded-lg bg-accent text-on-accent py-2 font-medium hover:bg-accent-strong disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 rounded-control bg-accent text-on-accent py-2 font-medium hover:bg-accent-strong disabled:opacity-50"
           >
             {busy && <Loader2 className="w-4 h-4 animate-spin" />}
             {mode === 'signin' ? 'Sign in' : 'Sign up'}

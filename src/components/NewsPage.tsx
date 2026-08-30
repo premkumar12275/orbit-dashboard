@@ -37,7 +37,7 @@ export default function NewsPage({ searchWords }: NewsPageProps) {
   const visible = articles.filter((a) => matchesWords(searchWords, a.title, a.source))
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-6 space-y-4">
+    <main className="max-w-3xl mx-auto px-4 py-10 space-y-8">
       <div className="flex flex-wrap items-center gap-2">
         {CATEGORIES.map(({ value, label }) => (
           <button
@@ -62,7 +62,7 @@ export default function NewsPage({ searchWords }: NewsPageProps) {
         </button>
       </div>
 
-      <div className="bg-surface rounded-2xl shadow-sm border border-line overflow-hidden">
+      <div className="bg-surface rounded-card shadow-card overflow-hidden">
         {loading ? (
           <div className="flex justify-center py-16">
             <Loader2 className="w-6 h-6 animate-spin text-subtle" />

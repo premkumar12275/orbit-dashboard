@@ -35,7 +35,7 @@ export default function IndicesStrip({ quotes }: { quotes: Record<string, StockQ
         return (
           <div
             key={symbol}
-            className="shrink-0 min-w-32 bg-surface rounded-xl border border-line shadow-sm px-3 py-2"
+            className="shrink-0 min-w-32 bg-surface rounded-card shadow-card px-3 py-2"
           >
             <p className="text-xs text-muted whitespace-nowrap">{label}</p>
             <p className="text-sm font-semibold tabular-nums">

@@ -99,7 +99,23 @@ each user only sees their own items.
   utilities *by reference*, which is what makes the runtime switch work,
   so a new theme is one block in `index.css` and nothing else. Text on a
   filled `bg-accent` uses `text-on-accent`, never `text-white` — the
-  dark-mode accent is a bright lilac that needs dark ink
+  dark-mode accent is a light rose that needs dark ink
+- Typography follows the "Editorial" direction: `font-display`
+  (Newsreader, loaded in `index.html`) for anything that *names* something —
+  the greeting, card titles, the wordmark — and `font-sans` (Public Sans)
+  for everything read. Hierarchy comes from the gap between `text-display`
+  (38px, weight 400) and the body scale, so never set a display heading
+  bold. `--text-sm` and `--text-xs` are redefined in `index.css` to 15px
+  and 12.5px, which is why components can keep using `text-sm` unchanged
+- Two radii only: `rounded-card` (4px) for cards and panels,
+  `rounded-control` (3px) for inputs and buttons, plus `rounded-full` for
+  pills, tags and avatars. Never use Tailwind's numeric radii
+  (`rounded-lg`, `rounded-2xl`) — they were removed deliberately
+- Cards carry elevation *or* a border, never both. Use
+  `bg-surface rounded-card shadow-card` with no border; controls (inputs,
+  chips) are the only things that keep `border border-line`. In dark mode
+  the shadow is nearly invisible by design — separation comes from
+  `surface` being lighter than `canvas`
 - Theme is `light`/`dark` on `data-theme` on `<html>`, owned by
   `src/hooks/useTheme.ts` (persisted in localStorage, defaults to the OS
   preference) with a toggle in `Header`. The inline script in `index.html`

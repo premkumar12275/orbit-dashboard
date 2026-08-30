@@ -37,7 +37,7 @@ export default function LinksPage({ user, searchWords }: LinksPageProps) {
   const sections = useMemo(() => groupItems(visibleItems), [visibleItems])
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <main className="max-w-6xl mx-auto px-4 py-10 space-y-10">
       <SaveBar onSave={saveItem} />
       <TagFilter tags={allTags} activeTag={activeTag} onSelect={setActiveTag} />
       {error && <p className="text-sm text-neg">{error}</p>}
