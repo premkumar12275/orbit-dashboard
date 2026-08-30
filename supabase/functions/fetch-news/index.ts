@@ -54,6 +54,14 @@ interface Article {
   link: string
   source: string
   publishedAt: string
+  // Publisher homepage, used client-side to derive a favicon. Google News
+  // supplies it as an attribute on <source>; BBC feeds get it from
+  // FALLBACK_FEEDS since they carry no <source> tag.
+  sourceUrl?: string
+  // Only BBC feeds carry these: Google News items have no image at all, and
+  // its <description> is a list of related links rather than a summary.
+  imageUrl?: string
+  summary?: string
 }
 
 function json(body: unknown, status = 200): Response {
@@ -80,8 +88,30 @@ function tag(itemXml: string, name: string): string | null {
   return match ? decodeEntities(match[1]) : null
 }
 
-function parseItems(xml: string, defaultSource: string | null): Article[] {
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
+// Reads an attribute off a tag — <source url="…"> and <media:thumbnail url="…">
+// both carry what we want in the attribute rather than the element body.
+function attr(itemXml: string, name: string, attrName: string): string | null {
+  const match = itemXml.match(new RegExp(`<${name}[^>]*\\s${attrName}="([^"]*)"`, 'i'))
+  return match ? decodeEntities(match[1]) : null
+}
+
+// A usable one-line summary, or null. BBC puts plain prose in <description>;
+// Google News puts an HTML list of related links there, which is worse than
+// showing nothing — so anything containing markup is rejected outright.
+function summaryOf(itemXml: string): string | null {
+  const raw = tag(itemXml, 'description')
+  if (!raw) return null
+  if (/<(a|ol|ul|table|font)\b/i.test(raw)) return null
+  const text = raw.replace(/<[^>]+>/g, '').trim()
+  return text.length > 20 ? text : null
+}
+
+function parseItems(
+  xml: string,
+  defaultSource: string | null,
+  defaultSourceUrl: string | null,
+): Article[] {
+  return [...xml.matchAll(/<item[^>]*>([\s\S]*?)<\/item>/g)]
     .slice(0, MAX_ARTICLES)
     .map((match) => {
       const item = match[1]
@@ -91,12 +121,21 @@ function parseItems(xml: string, defaultSource: string | null): Article[] {
       if (source && title.endsWith(` - ${source}`)) {
         title = title.slice(0, -(source.length + 3))
       }
-      return {
+      const article: Article = {
         title,
         link: tag(item, 'link') ?? '',
         source,
         publishedAt: tag(item, 'pubDate') ?? '',
       }
+      // Optional enrichments — present on some feeds, absent on others, and
+      // the UI is built to read fine without any of them.
+      const sourceUrl = attr(item, 'source', 'url') ?? defaultSourceUrl
+      if (sourceUrl) article.sourceUrl = sourceUrl
+      const imageUrl = attr(item, 'media:thumbnail', 'url')
+      if (imageUrl) article.imageUrl = imageUrl
+      const summary = summaryOf(item)
+      if (summary) article.summary = summary
+      return article
     })
     .filter((a) => a.title && a.link)
 }
@@ -105,6 +144,7 @@ async function fetchFeed(
   url: string,
   defaultSource: string | null,
   timeoutMs: number,
+  defaultSourceUrl: string | null = null,
 ): Promise<{ articles: Article[]; status: number; snippet: string }> {
   try {
     const res = await fetch(url, {
@@ -114,7 +154,7 @@ async function fetchFeed(
     })
     const body = await res.text()
     return {
-      articles: res.ok ? parseItems(body, defaultSource) : [],
+      articles: res.ok ? parseItems(body, defaultSource, defaultSourceUrl) : [],
       status: res.status,
       snippet: body.slice(0, 300),
     }
@@ -161,7 +201,9 @@ Deno.serve(async (req) => {
   // (fast, reliable fallback).
   const [google, bbc] = await Promise.all([
     fetchFeed(googleUrl, null, 3000),
-    fetchFeed(fallback.url, fallback.source, 6000),
+    // BBC feeds carry no <source> tag, so the publisher URL (for the favicon)
+    // has to come from our own knowledge of which feed we asked for.
+    fetchFeed(fallback.url, fallback.source, 6000, 'https://www.bbc.co.uk'),
   ])
   const articles = google.articles.length > 0 ? google.articles : bbc.articles
   if (articles.length > 0) {

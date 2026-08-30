@@ -82,6 +82,12 @@ export interface NewsArticle {
   link: string
   source: string
   publishedAt: string
+  // All three are best-effort and feed-dependent — Google News supplies only
+  // `sourceUrl`, BBC supplies all three. Every consumer must render sensibly
+  // when they are absent.
+  sourceUrl?: string
+  imageUrl?: string
+  summary?: string
 }
 
 export type NewsCategory =

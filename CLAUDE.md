@@ -44,7 +44,17 @@ Storage), Tailwind CSS v4.
   in-memory cache per warm instance. `useNews(category)` adds
   stale-while-revalidate caching in localStorage (`news-cache-<category>`,
   5-min freshness): cached articles paint instantly, refresh happens in the
-  background. Articles are never stored in the DB. `relativeTime` is
+  background. Articles are never stored in the DB. Beyond title/link/source,
+  `NewsArticle` carries three optional, feed-dependent fields: `sourceUrl`
+  (publisher homepage, from the `url` attribute on `<source>`; BBC has no
+  `<source>` tag so the function supplies it), `imageUrl` (from
+  `media:thumbnail`) and `summary` (from `<description>`, but only when it
+  contains no markup — Google News puts a list of related links there, not
+  prose). Google supplies only `sourceUrl`; BBC supplies all three, so every
+  consumer must render correctly with all of them absent. `NewsPage` runs
+  the first headline as a lead (display face, plus summary and image when
+  present) and shows publisher favicons only when the visible list mixes
+  publishers — one masthead repeated down every row is noise. `relativeTime` is
   exported from NewsPage and reused by the Home digest
 - Events: `events` table (`starts_at`/`ends_at timestamptz`, check
   `ends_at > starts_at`; duration is derived, never stored), `useEvents`
