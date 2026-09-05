@@ -74,6 +74,31 @@ Storage), Tailwind CSS v4.
   are never stored in the DB. The world-indices glance strip (`INDICES` in
   FinancePage — Yahoo symbols like `^DJI`, `OSEBX.OL`) shares the same
   quotes request as the watchlist
+- Stock detail: clicking a watchlist row expands `StockDetail` beneath it
+  (one open at a time), with range chips, a `PriceChart`, and a stats grid.
+  History comes from the `history` action on `fetch-quotes`, which fires
+  three Yahoo requests in parallel because that endpoint reports
+  `chartPreviousClose` and the opening bar *relative to the requested
+  range* — on a 1y chart they are a year old. So: the range series drives
+  the plot; a `1d/5m` series supplies the today-stats (previous close,
+  open, day range, volume) that must not change when the range does; and a
+  `3mo/1d` series supplies average daily volume, since Yahoo's own figure
+  lives behind the crumb-authenticated `quoteSummary` endpoint (401
+  without one) and averaging the range's own bars would give a per-5-minute
+  number on 1D and a per-week number on 5Y. `RANGE_INTERVALS` there and
+  `StockRange` in `types.ts` must stay in step
+- `PriceChart` is hand-rolled SVG — no charting dependency. It measures
+  itself with a `ResizeObserver` and draws in real pixels (not a scaled
+  viewBox) so strokes stay exactly 2px at any width. Bars are spaced by
+  index, not clock time, so weekends and overnight gaps don't tear holes in
+  the line; the y-domain never pads below zero (an "All" range starting in
+  cents would otherwise put a negative price on the axis). Line colour is
+  polarity (`pos`/`neg`) against the range baseline, never identity — and
+  the same sign is stated in text above the chart, so colour is never the
+  only encoding. Gridlines are solid hairlines; the one dashed rule is the
+  baseline, which is a genuine threshold. Crosshair and tooltip are part of
+  the deliverable, reachable by arrow keys as well as pointer, and
+  switching range dims the previous series rather than flashing a skeleton
 - Grid sections (YouTube / per-domain / Other) are computed by `groupItems`
   in `src/utils/groups.ts`; search-match highlighting uses
   `src/components/Highlight.tsx`

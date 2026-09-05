@@ -9,7 +9,9 @@ import type {
   NewsArticle,
   NewsCategory,
   Reminder,
+  StockHistory,
   StockQuote,
+  StockRange,
   StockSearchResult,
   Todo,
   TodoList,
@@ -228,6 +230,13 @@ export async function fetchStockQuotes(symbols: string[]) {
     body: { action: 'quotes', symbols },
   })
   return { data: data as { quotes: StockQuote[] } | null, error }
+}
+
+export async function fetchStockHistory(symbol: string, range: StockRange) {
+  const { data, error } = await client().functions.invoke('fetch-quotes', {
+    body: { action: 'history', symbol, range },
+  })
+  return { data: data as { history: StockHistory } | null, error }
 }
 
 // Invokes the fetch-news Edge Function (supabase/functions/fetch-news).

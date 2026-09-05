@@ -76,6 +76,43 @@ export interface StockSearchResult {
   exchange: string
 }
 
+// Chart ranges offered by the detail panel; the Edge Function maps each to a
+// Yahoo interval, so this list and `RANGE_INTERVALS` there must stay in step.
+export type StockRange = '1d' | '5d' | '1mo' | '6mo' | 'ytd' | '1y' | '5y' | 'max'
+
+export interface StockHistoryPoint {
+  /** Epoch milliseconds. */
+  t: number
+  /** Close for the bar. */
+  c: number
+}
+
+// Today's figures — deliberately independent of the selected chart range, so
+// switching from 1D to 5Y never changes what "Open" or "Volume" mean.
+export interface StockDayStats {
+  previousClose: number | null
+  open: number | null
+  dayHigh: number | null
+  dayLow: number | null
+  volume: number | null
+  fiftyTwoWeekHigh: number | null
+  fiftyTwoWeekLow: number | null
+}
+
+export interface StockHistory {
+  symbol: string
+  range: StockRange
+  interval: string
+  points: StockHistoryPoint[]
+  currency: string | null
+  name: string | null
+  /** Close immediately before the range began — the chart's reference line. */
+  baseline: number | null
+  /** Average daily volume over the last three months — Yahoo's own window. */
+  avgVolume: number | null
+  stats: StockDayStats
+}
+
 // From the fetch-news Edge Function (Google News RSS; never stored).
 export interface NewsArticle {
   title: string

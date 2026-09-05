@@ -1,26 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
-import { Loader2, RefreshCw, Search, TrendingUp, X } from 'lucide-react'
+import { ChevronDown, Loader2, RefreshCw, Search, TrendingUp, X } from 'lucide-react'
 import { useWatchlist } from '../../hooks/useWatchlist'
 import { useQuotes } from '../../hooks/useQuotes'
 import { searchStocks } from '../../services/storageService'
 import { matchesWords } from '../../utils/search'
 import Highlight from '../Highlight'
 import IndicesStrip, { INDEX_SYMBOLS } from './IndicesStrip'
+import StockDetail from './StockDetail'
+import { formatPrice } from './format'
 import type { StockQuote, StockSearchResult, WatchlistStock } from '../../types'
 
 interface FinancePageProps {
   user: User
   searchWords: string[]
-}
-
-function formatPrice(price: number, currency: string | null): string {
-  if (!currency) return price.toFixed(2)
-  try {
-    return new Intl.NumberFormat('nb-NO', { style: 'currency', currency }).format(price)
-  } catch {
-    return `${price.toFixed(2)} ${currency}`
-  }
 }
 
 export default function FinancePage({ user, searchWords }: FinancePageProps) {
@@ -33,6 +26,10 @@ export default function FinancePage({ user, searchWords }: FinancePageProps) {
   const visibleStocks = stocks.filter((s) =>
     matchesWords(searchWords, s.symbol, s.name, quotes[s.symbol]?.name ?? null),
   )
+
+  // One open panel at a time — two charts side by side in a narrow column
+  // invite comparison the axes don't support.
+  const [openSymbol, setOpenSymbol] = useState<string | null>(null)
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-10 space-y-10">
@@ -82,6 +79,12 @@ export default function FinancePage({ user, searchWords }: FinancePageProps) {
                 quote={quotes[stock.symbol]}
                 searchWords={searchWords}
                 onRemove={removeStock}
+                expanded={openSymbol === stock.symbol}
+                onToggle={() =>
+                  setOpenSymbol((current) =>
+                    current === stock.symbol ? null : stock.symbol,
+                  )
+                }
               />
             ))}
           </ul>
@@ -103,56 +106,86 @@ interface StockRowProps {
   quote: StockQuote | undefined
   searchWords: string[]
   onRemove: (id: string) => Promise<boolean>
+  expanded: boolean
+  onToggle: () => void
 }
 
-function StockRow({ stock, quote, searchWords, onRemove }: StockRowProps) {
+function StockRow({
+  stock,
+  quote,
+  searchWords,
+  onRemove,
+  expanded,
+  onToggle,
+}: StockRowProps) {
   const change =
     quote && quote.previousClose ? quote.price - quote.previousClose : null
   const changePct =
     change !== null && quote?.previousClose ? (change / quote.previousClose) * 100 : null
+  const panelId = `stock-detail-${stock.id}`
 
   return (
-    <li className="group flex items-center gap-3 px-4 py-3">
-      <div className="flex-1 min-w-0">
-        <p className="font-semibold text-sm">
-          <Highlight text={stock.symbol} words={searchWords} />
-        </p>
-        <p className="text-xs text-subtle truncate">
-          <Highlight text={quote?.name ?? stock.name ?? ''} words={searchWords} />
-        </p>
+    <li className={expanded ? 'bg-raised/40' : undefined}>
+      <div className="group flex items-center gap-3 px-4">
+        <button
+          onClick={onToggle}
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          className="flex flex-1 min-w-0 items-center gap-3 py-3 text-left"
+        >
+          <ChevronDown
+            className={`w-4 h-4 shrink-0 text-faint transition-transform ${
+              expanded ? 'rotate-180 text-accent' : ''
+            }`}
+          />
+          <span className="flex-1 min-w-0">
+            <span className="block font-semibold text-sm">
+              <Highlight text={stock.symbol} words={searchWords} />
+            </span>
+            <span className="block text-xs text-subtle truncate">
+              <Highlight text={quote?.name ?? stock.name ?? ''} words={searchWords} />
+            </span>
+          </span>
+
+          {quote ? (
+            <span className="text-right shrink-0">
+              <span className="block font-medium text-sm tabular-nums">
+                {formatPrice(quote.price, quote.currency)}
+              </span>
+              {changePct !== null && (
+                <span
+                  className={`inline-block text-xs font-medium tabular-nums rounded-control px-1.5 py-0.5 min-w-16 text-center ${
+                    changePct > 0
+                      ? 'bg-pos-soft text-pos'
+                      : changePct < 0
+                        ? 'bg-neg-soft text-neg'
+                        : 'bg-canvas text-muted'
+                  }`}
+                >
+                  {changePct > 0 ? '+' : ''}
+                  {changePct.toFixed(2)} %
+                </span>
+              )}
+            </span>
+          ) : (
+            <span className="text-xs text-faint shrink-0">—</span>
+          )}
+        </button>
+
+        <button
+          onClick={() => onRemove(stock.id)}
+          title="Remove from watchlist"
+          className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 shrink-0 p-1 rounded-control text-faint hover:text-neg"
+        >
+          <X className="w-4 h-4" />
+        </button>
       </div>
 
-      {quote ? (
-        <div className="text-right shrink-0">
-          <p className="font-medium text-sm tabular-nums">
-            {formatPrice(quote.price, quote.currency)}
-          </p>
-          {changePct !== null && (
-            <span
-              className={`inline-block text-xs font-medium tabular-nums rounded-control px-1.5 py-0.5 min-w-16 text-center ${
-                changePct > 0
-                  ? 'bg-pos-soft text-pos'
-                  : changePct < 0
-                    ? 'bg-neg-soft text-neg'
-                    : 'bg-canvas text-muted'
-              }`}
-            >
-              {changePct > 0 ? '+' : ''}
-              {changePct.toFixed(2)} %
-            </span>
-          )}
+      {expanded && (
+        <div id={panelId}>
+          <StockDetail symbol={stock.symbol} quote={quote} />
         </div>
-      ) : (
-        <span className="text-xs text-faint shrink-0">—</span>
       )}
-
-      <button
-        onClick={() => onRemove(stock.id)}
-        title="Remove from watchlist"
-        className="opacity-0 group-hover:opacity-100 shrink-0 p-1 rounded-control text-faint hover:text-neg"
-      >
-        <X className="w-4 h-4" />
-      </button>
     </li>
   )
 }
