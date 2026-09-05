@@ -8,6 +8,7 @@ import type {
   NewItem,
   NewsArticle,
   NewsCategory,
+  Profile,
   Reminder,
   StockHistory,
   StockQuote,
@@ -260,9 +261,57 @@ export async function fetchPageMetadata(url: string) {
   }
 }
 
-export async function signUp(email: string, password: string) {
-  const { data, error } = await client().auth.signUp({ email, password })
+// Name and username ride along in user metadata; the `handle_new_user`
+// trigger reads them out and writes the profiles row. They cannot be inserted
+// from here — with email confirmation on there is no session yet, so RLS
+// would reject a client-side insert.
+export async function signUp(
+  email: string,
+  password: string,
+  name: string,
+  username: string,
+) {
+  const { data, error } = await client().auth.signUp({
+    email,
+    password,
+    options: { data: { name: name.trim(), username: username.trim().toLowerCase() } },
+  })
   return { data, error }
+}
+
+// Signup-time check, before the account exists. Backed by a security-definer
+// function so it works unauthenticated and returns only a boolean.
+export async function isUsernameAvailable(username: string) {
+  const { data, error } = await client().rpc('username_available', {
+    candidate: username.trim().toLowerCase(),
+  })
+  return { data: data as boolean | null, error }
+}
+
+export async function fetchProfile(userId: string) {
+  const { data, error } = await client()
+    .from('profiles')
+    .select('*')
+    .eq('id', userId)
+    .maybeSingle()
+  return { data: data as Profile | null, error }
+}
+
+export async function updateProfile(
+  userId: string,
+  changes: { name?: string | null; username?: string },
+) {
+  const patch = {
+    ...changes,
+    ...(changes.username ? { username: changes.username.trim().toLowerCase() } : {}),
+  }
+  const { data, error } = await client()
+    .from('profiles')
+    .update(patch)
+    .eq('id', userId)
+    .select()
+    .single()
+  return { data: data as Profile | null, error }
 }
 
 export async function signIn(email: string, password: string) {

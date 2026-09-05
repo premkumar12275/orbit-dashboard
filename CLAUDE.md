@@ -18,6 +18,20 @@ Storage), Tailwind CSS v4.
   the client itself is created in `src/services/supabaseClient.ts`
 - Auth state managed via `src/hooks/useAuth.ts`; item state via
   `src/hooks/useItems.ts`
+- Profiles: `profiles` table keyed by the auth user id (`username` unique
+  and lower-case, `name` nullable). Rows are created by the
+  `handle_new_user` trigger on `auth.users`, **not** from the browser —
+  with email confirmation on, `signUp` returns no session, so a
+  client-side insert would have no `auth.uid()` and be refused by RLS.
+  `signUp` therefore passes name/username through `options.data` (user
+  metadata) and the trigger reads them out. `derive_username` sanitises the
+  requested handle and appends a counter if taken, so signup never
+  hard-fails on a collision; the form calls the `username_available`
+  RPC (security definer, granted to `anon`) first, so that path is a
+  backstop. `useProfile` is composed in `Dashboard` and its state passed to
+  both `Header` and `ProfilePage`, so a rename updates the header
+  immediately. `profile` can be null — accounts predating migration 005
+  fall back to the email local-part via `displayName`
 - All URL parsing/classification (YouTube detection, favicons, domain
   extraction, tag parsing) lives in `src/utils/links.ts` — components never
   parse URLs themselves
@@ -35,7 +49,9 @@ Storage), Tailwind CSS v4.
   ('#/finance'), Links ('#/links', SaveBar + grouped grid), News
   ('#/news'). Page components: `HomePage`, `PlannerPage`, `LinksPage`,
   `NewsPage` in `src/components/`, `FinancePage` in
-  `src/components/finance/`. The indices strip + `INDICES` list live in
+  `src/components/finance/`. A sixth page, Profile ('#/profile',
+  `ProfilePage`), is deliberately absent from `NAV` — it is reached from
+  the identity button at the right of the header. The indices strip + `INDICES` list live in
   `src/components/finance/IndicesStrip.tsx` (shared by Finance and Home)
 - News: RSS via the `fetch-news` Edge Function (categories in `TOPICS`
   there; UI chips in `CATEGORIES` in NewsPage). Google News is preferred

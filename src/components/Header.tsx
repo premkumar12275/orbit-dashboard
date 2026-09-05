@@ -10,10 +10,13 @@ import {
   Newspaper,
   Search,
   Sun,
+  UserRound,
 } from 'lucide-react'
 import { signOut } from '../services/storageService'
 import type { Page } from '../hooks/usePage'
 import type { Theme } from '../hooks/useTheme'
+import { displayName } from '../hooks/useProfile'
+import type { Profile } from '../types'
 
 interface HeaderProps {
   user: User
@@ -23,6 +26,7 @@ interface HeaderProps {
   onNavigate: (page: Page) => void
   theme: Theme
   onToggleTheme: () => void
+  profile: Profile | null
 }
 
 const NAV: { page: Page; label: string; icon: typeof Home }[] = [
@@ -85,6 +89,7 @@ export default function Header({
   onNavigate,
   theme,
   onToggleTheme,
+  profile,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-10 bg-canvas/90 backdrop-blur border-b border-line">
@@ -110,8 +115,20 @@ export default function Header({
             />
           </div>
 
-          <div className="ml-auto flex items-center gap-3 shrink-0">
-            <span className="text-sm text-muted hidden xl:inline">{user.email}</span>
+          <div className="ml-auto flex items-center gap-1 shrink-0">
+            <button
+              onClick={() => onNavigate('profile')}
+              title="Your profile"
+              aria-current={page === 'profile' ? 'page' : undefined}
+              className={`flex items-center gap-1.5 rounded-full px-2 py-1 text-sm font-medium max-w-36 transition-colors ${
+                page === 'profile'
+                  ? 'text-accent'
+                  : 'text-muted hover:bg-raised hover:text-ink-soft'
+              }`}
+            >
+              <UserRound className="w-4 h-4 shrink-0" />
+              <span className="truncate hidden sm:inline">{displayName(profile, user)}</span>
+            </button>
             <button
               onClick={onToggleTheme}
               title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}

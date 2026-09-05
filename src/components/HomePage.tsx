@@ -23,11 +23,13 @@ import { relativeTime } from './NewsPage'
 import Highlight from './Highlight'
 import { getFaviconUrl, getYouTubeThumbnail } from '../utils/links'
 import { matchesWords } from '../utils/search'
+import type { Profile } from '../types'
 
 interface HomePageProps {
   user: User
   searchWords: string[]
   onNavigate: (page: Page) => void
+  profile: Profile | null
 }
 
 const LATEST_LINKS_COUNT = 5
@@ -64,7 +66,7 @@ function isSameDay(a: Date, b: Date): boolean {
 }
 
 // The daily digest: the important slice of every tab in one glance.
-export default function HomePage({ user, searchWords, onNavigate }: HomePageProps) {
+export default function HomePage({ user, searchWords, onNavigate, profile }: HomePageProps) {
   const { items } = useItems(user)
   const { lists, todos, toggleTodo } = useTodos(user)
   const { reminders, toggleReminder } = useReminders(user)
@@ -115,7 +117,13 @@ export default function HomePage({ user, searchWords, onNavigate }: HomePageProp
     )
     .slice(0, LATEST_LINKS_COUNT)
 
-  const name = user.email?.split('@')[0] ?? 'there'
+  // Greet by first name where we have one, then username, then the email
+  // local-part for accounts that predate profiles.
+  const name =
+    profile?.name?.trim().split(/\s+/)[0] ??
+    profile?.username ??
+    user.email?.split('@')[0] ??
+    'there'
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-10 space-y-10">

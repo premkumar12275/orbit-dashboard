@@ -4,6 +4,7 @@ import { Loader2 } from 'lucide-react'
 import { useAuth } from './hooks/useAuth'
 import { usePage } from './hooks/usePage'
 import { useTheme } from './hooks/useTheme'
+import { useProfile } from './hooks/useProfile'
 import { isSupabaseConfigured } from './services/supabaseClient'
 import AuthPage from './components/auth/AuthPage'
 import Header from './components/Header'
@@ -12,11 +13,16 @@ import LinksPage from './components/LinksPage'
 import PlannerPage from './components/PlannerPage'
 import FinancePage from './components/finance/FinancePage'
 import NewsPage from './components/NewsPage'
+import ProfilePage from './components/ProfilePage'
 
 // The logged-in shell: header (nav + global search) and the active page.
 function Dashboard({ user }: { user: User }) {
   const [page, navigate] = usePage()
   const [theme, toggleTheme] = useTheme()
+  // Owned here so the header identity button and the profile page never
+  // disagree after a rename.
+  const { profile, loading: profileLoading, error: profileError, save: saveProfile } =
+    useProfile(user)
   const [search, setSearch] = useState('')
 
   const searchWords = useMemo(
@@ -34,14 +40,29 @@ function Dashboard({ user }: { user: User }) {
         onNavigate={navigate}
         theme={theme}
         onToggleTheme={toggleTheme}
+        profile={profile}
       />
       {page === 'home' && (
-        <HomePage user={user} searchWords={searchWords} onNavigate={navigate} />
+        <HomePage
+          user={user}
+          searchWords={searchWords}
+          onNavigate={navigate}
+          profile={profile}
+        />
       )}
       {page === 'planner' && <PlannerPage user={user} searchWords={searchWords} />}
       {page === 'finance' && <FinancePage user={user} searchWords={searchWords} />}
       {page === 'links' && <LinksPage user={user} searchWords={searchWords} />}
       {page === 'news' && <NewsPage searchWords={searchWords} />}
+      {page === 'profile' && (
+        <ProfilePage
+          user={user}
+          profile={profile}
+          loading={profileLoading}
+          error={profileError}
+          save={saveProfile}
+        />
+      )}
     </div>
   )
 }

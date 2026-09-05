@@ -1,5 +1,15 @@
 // Shared domain types. 'image' and 'note' kinds are reserved for later phases.
 
+// One row per auth user, created by a database trigger on signup (see
+// migration 005). `id` is the auth user id — profiles has no separate key.
+export interface Profile {
+  id: string
+  username: string
+  /** Optional: accounts created before profiles existed have no name yet. */
+  name: string | null
+  created_at: string
+}
+
 export type ItemKind = 'link' | 'youtube' | 'image' | 'note'
 
 export interface Item {

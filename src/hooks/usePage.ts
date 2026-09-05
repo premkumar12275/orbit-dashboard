@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react'
 
 // Hash-based navigation ('#/planner' etc.) — gives back/forward and
 // bookmarkable pages without a router dependency or Vercel rewrites.
-export type Page = 'home' | 'planner' | 'finance' | 'links' | 'news'
+// 'profile' is reachable from the header identity button rather than the nav.
+export type Page = 'home' | 'planner' | 'finance' | 'links' | 'news' | 'profile'
 
 const HASH_TO_PAGE: Record<string, Page> = {
   '#/planner': 'planner',
   '#/finance': 'finance',
   '#/links': 'links',
   '#/news': 'news',
+  '#/profile': 'profile',
 }
 
 function parseHash(): Page {
